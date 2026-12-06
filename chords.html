@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TEPP3727T"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-9TEPP3727T');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="img/cbglessons.png">
+    <meta property="og:description" content="Interactive 3-string and 4-string cigar box guitar chord chart.">
+    <title>Chord Chart — CBG Lessons</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Hello Bar -->
+    <div class="alert alert-primary text-center mb-0 no-print" id="helloBar">
+        <button type="button" class="btn-close" onclick="hideHelloBar();"></button>
+        <p>Welcome to CBGLessons.com! Click any chord below to hear it and view alternate fingerings.</p>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-light navbar-expand-lg no-print">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">CBG<span>LESSONS</span></a>
+            <div class="nav-buttons d-flex align-items-center flex-wrap gap-1">
+                <a href="index.html"><button class="btn btn-sm btn-outline-dark">SONG TUTORIALS</button></a>
+                <a href="learn.html"><button class="btn btn-sm btn-outline-dark">BEGINNER LESSONS</button></a>
+                <a href="chords.html"><button class="btn btn-sm btn-dark">CHORD CHART</button></a>
+                <button type="button" class="btn btn-sm btn-outline-dark" data-open-tuner><i class="bi bi-soundwave me-1"></i>TUNER</button>
+                <!-- Share Button -->
+                <i id="chordShareButton" class="bi bi-share" title="Share this tuning"></i>
+                <!-- About Modal Trigger -->
+                <a data-bs-toggle="modal" data-bs-target="#exampleModal" class="link-dark" title="About CBG Lessons">
+                    <i class="bi bi-question-circle"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chart Banner -->
+    <div class="chord-banner text-center">
+        <div class="container">
+            <h1 class="chord-banner-title mb-1">CIGAR BOX GUITAR CHORDS</h1>
+            <p class="chord-banner-subtitle mb-0" id="tuningSubtitle">3-STRING TUNED G-D-G (OPEN G)</p>
+        </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="chord-controls-bar border-bottom bg-light no-print">
+        <div class="container py-3">
+            <div class="row g-2 align-items-center justify-content-between">
+                <div class="col-auto d-flex align-items-center gap-2 flex-wrap">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="String count">
+                        <button type="button" class="btn btn-dark" id="btn3String" data-strings="3">3-String</button>
+                        <button type="button" class="btn btn-outline-dark" id="btn4String" data-strings="4">4-String</button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <label for="tuningSelect" class="form-label mb-0 small fw-semibold text-muted">Tuning:</label>
+                        <select id="tuningSelect" class="form-select form-select-sm" style="width: auto;"></select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1">
+                        <label for="keyHighlightSelect" class="form-label mb-0 small fw-semibold text-muted">Highlight Key:</label>
+                        <select id="keyHighlightSelect" class="form-select form-select-sm" style="width: auto;">
+                            <option value="">None</option>
+                            <option value="G">Key of G</option>
+                            <option value="C">Key of C</option>
+                            <option value="D">Key of D</option>
+                            <option value="A">Key of A</option>
+                            <option value="E">Key of E</option>
+                            <option value="F">Key of F</option>
+                            <option value="Bb">Key of Bb</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-auto d-flex align-items-center gap-3 flex-wrap">
+                    <div class="form-check form-switch mb-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="leftHandedToggle">
+                        <label class="form-check-label small" for="leftHandedToggle">Left-Handed</label>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" id="printChartBtn" onclick="window.print();">
+                        <i class="bi bi-printer me-1"></i>Print
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chord Chart Grid (Desktop) & Collapsible Accordion (Mobile) -->
+    <div class="container my-4">
+        <div class="chord-table-wrap shadow-sm d-none d-md-block">
+            <table class="chord-grid-table" id="chordGridTable" aria-label="Cigar Box Guitar Chord Chart">
+                <thead>
+                    <tr id="chordHeaderRow"></tr>
+                </thead>
+                <tbody id="chordGridBody"></tbody>
+            </table>
+        </div>
+
+        <div class="d-md-none no-print" id="chordMobileView">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="small text-muted">Tap a note to expand chords</span>
+                <button class="btn btn-sm btn-outline-secondary" id="btnToggleAllNotes">Expand All</button>
+            </div>
+            <div class="accordion chord-mobile-accordion" id="chordMobileAccordion"></div>
+        </div>
+
+        <p class="text-muted small text-center mt-3 no-print">
+            <i class="bi bi-volume-up me-1"></i>Tip: Tap any chord diagram to hear it strummed, inspect the notes, and cycle through alternate neck positions.
+        </p>
+    </div>
+
+    <!-- Chord Inspector Modal -->
+    <div class="modal fade" id="chordDetailModal" tabindex="-1" aria-labelledby="chordDetailTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="chordDetailTitle">G Major</h5>
+                        <small class="text-muted" id="chordDetailSub">3-String Open G (G-D-G)</small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="chordDetailSvg" class="my-2"></div>
+                    <div class="d-flex justify-content-center gap-3 small text-muted mb-3">
+                        <span><strong>Frets:</strong> <span id="chordDetailFrets">0 - 0 - 4</span></span>
+                        <span><strong>Notes:</strong> <span id="chordDetailNotes">G - D - B</span></span>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <button class="btn btn-dark btn-sm" id="btnStrumChord">
+                            <i class="bi bi-volume-up-fill me-1"></i>Strum
+                        </button>
+                        <button class="btn btn-outline-dark btn-sm" id="btnArpeggioChord">
+                            <i class="bi bi-music-note-beamed me-1"></i>Pick Notes
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center align-items-center gap-2 pt-2 border-top">
+                        <button class="btn btn-sm btn-outline-secondary" id="btnPrevVoicing">
+                            <i class="bi bi-chevron-left"></i> Prev
+                        </button>
+                        <span class="small text-muted" id="voicingCounter">Voicing 1 of 1</span>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnNextVoicing">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="exampleModalLabel">Welcome to CBGLessons.com</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
+                    <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chord Chart JS -->
+    <script src="chordsScripts.js"></script>
+    <script src="tuner.js"></script>
+</body>
+</html>

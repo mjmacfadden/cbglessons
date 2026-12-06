@@ -31,7 +31,7 @@
     <!-- Hello Bar -->
     <div class="alert alert-primary text-center mb-0" id="helloBar">
         <button type="button" class="btn-close" onclick="hideHelloBar();"></button>
-        <p>Welcome CBGLesssons.com! We're just getting started, so come back soon for more.</p>
+        <p>Welcome to CBGLessons.com! We're just getting started, so come back soon for more.</p>
     </div>
 
     <!-- Navbar -->
@@ -39,9 +39,11 @@
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">CBG<span>LESSONS</span></a>
             <div class="nav-buttons">
-                <a href="learn.html"><button class="btn btn-sm btn-outline-dark mr-2 filter-btn">BEGINNER LESSONS</button></a>
+                <a href="learn.html"><button class="btn btn-sm btn-outline-dark me-2">BEGINNER LESSONS</button></a>
+                <a href="chords.html"><button class="btn btn-sm btn-outline-dark me-2">CHORD CHART</button></a>
+                <button type="button" class="btn btn-sm btn-outline-dark me-2" data-open-tuner><i class="bi bi-soundwave me-1"></i>TUNER</button>
                 <!-- Share Button -->
-                <i id="shareButton" onclick="shareURL();" class="bi bi-share"></i>
+                <i id="shareButton" class="bi bi-share"></i>
                 <!-- Button to trigger the modal -->
                 <a data-bs-toggle="modal" data-bs-target="#exampleModal" class="link-dark">
                     <i class="bi bi-question-circle"></i>
@@ -49,43 +51,38 @@
             </div>
         </div>
     </nav>
-    <div class="container mt-5">
-        <div class="row">
-            <div class="col-lg-8 offset-lg-2"> 
-
+    <div class="container mt-4">
+        <div class="songs-layout">
+            <div class="video-column">
                 <!-- Video Player -->
-                <div class="embed-responsive embed-responsive-16by9 mb-4 d-flex align-items-center" id="videoContainer">
-                    <!-- YouTube video player will be inserted here
-                    <iframe width="100%" height="482" src="https://www.youtube.com/embed/ps9cBeZ43r8?si=QkDxXsxbCtRQk6QI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    -->
+                <div class="embed-responsive embed-responsive-16by9 mb-3 d-flex align-items-center justify-content-center" id="videoContainer">
                     <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
                     <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
-                    
                 </div>
 
                 <!-- Song Info -->
                 <div id="songInfo"></div>
+            </div>
 
+            <div class="list-column">
                 <!-- Search Bar -->
                 <div class="mb-3">
                     <input type="text" class="form-control" id="searchInput" placeholder="Search songs...">
                 </div>
 
                 <!-- Filter Buttons -->
-                <div class="mb-3">
-                    <button class="btn btn-sm btn-outline-dark mr-2 filter-btn favorite" data-tag="favorited">Favorited <i class="bi bi-star"></i></button>
-                    <button class="btn btn-sm btn-outline-dark mr-2 filter-btn" data-tag="#rock" onclick="filterByTag('#rock')">#Rock</button>
-                    <button class="btn btn-sm btn-outline-dark mr-2 filter-btn" data-tag="#cbg" onclick="filterByTag('#cbg')">#CBG</button>
-                    <button class="btn btn-sm btn-outline-dark mr-2 filter-btn" data-tag="#3string" onclick="filterByTag('#3string')">#3-String</button>
-                    <button class="btn btn-sm btn-outline-dark mr-2 filter-btn" data-tag="#4string" onclick="filterByTag('#4string')">#4-String</button>
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                    <button class="btn btn-sm btn-outline-dark filter-btn favorite" data-tag="favorited">Favorited <i class="bi bi-star"></i></button>
+                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#rock">#Rock</button>
+                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#blues">#Blues</button>
+                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#cbg">#CBG</button>
+                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#3string">#3-String</button>
+                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#4string">#4-String</button>
                     <!-- Add more buttons for other tags as needed -->
                 </div>
 
-                
-
                 <!-- Song List -->
                 <ul class="list-group" id="songList"></ul>
-                
             </div>
         </div>
     </div>
@@ -117,7 +114,7 @@
                 </div>
                 <div class="modal-body">
                         <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
-                        <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>
+                        <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
                         
                 </div>
                 <div class="modal-footer">
@@ -132,5 +129,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Custom JavaScript -->
     <script src="scripts.js"></script>
+    <script src="tuner.js"></script>
 </body>
 </html>

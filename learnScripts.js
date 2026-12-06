@@ -17,7 +17,7 @@ const videos = [
     {
         id: 3,
         title: "Learn Chords in Minutes",
-        description: "In this beginner lesson Michael Bianconi, from Souther Fire Guitars, shows how to play some popular chords in a few different ways.",
+        description: "In this beginner lesson Michael Bianconi, from Southern Fire Guitars, shows how to play some popular chords in a few different ways.",
         youtubeLink: "https://youtu.be/2FWETe3QU3w?si=jPyR1z4DF92CoxPi",
         complete: false
     },
@@ -38,35 +38,35 @@ const videos = [
     {
         id: 6,
         title: "Strumming Techniques",
-        description: "In this beginnger cirgar box guitar lesson, Brent Robitaille teaches different strumming techniques.",
+        description: "In this beginner cigar box guitar lesson, Brent Robitaille teaches different strumming techniques.",
         youtubeLink: "https://youtu.be/vpx-VXjBFQw?si=YA1-4_ro_e1RUjOf",
         complete: false
     },
     {
         id: 7,
         title: "10 Major Chord Shapes",
-        description: "In this beginnger cirgar box guitar lesson, Brent Robitaille teaches 10 major chord shapes you should know.",
+        description: "In this beginner cigar box guitar lesson, Brent Robitaille teaches 10 major chord shapes you should know.",
         youtubeLink: "https://youtu.be/dTjBvnKqEXo?si=X_A-jSPbbrhBA3tQ",
         complete: false
     },
     {
         id: 8,
         title: "10 Minor Chord Shapes",
-        description: "In this beginnger cirgar box guitar lesson, Brent Robitaille teaches 10 minor chord shapes you should know.",
+        description: "In this beginner cigar box guitar lesson, Brent Robitaille teaches 10 minor chord shapes you should know.",
         youtubeLink: "https://youtu.be/sSXzSAythE4?si=i8hbtjml-saFiegF",
         complete: false
     },
     {
         id: 9,
         title: "Take Me Home, Country Road",
-        description: "In this Lesson, Glenn Watt teaches you hoe to play a one figer version \"bar chord\" version of Take Me Home, Country Road by John Denver.",
+        description: "In this lesson, Glenn Watt teaches you how to play a one finger \"bar chord\" version of Take Me Home, Country Road by John Denver.",
         youtubeLink: "https://youtu.be/4SllWzPwXF4?si=d5pfXdqfhLd_L5-_",
         complete: false
     },
     {
         id: 10,
         title: "Bad Moon Rising",
-        description: "In this Lesson, Glenn Watt teaches you hoe to play a one figer version \"bar chord\" version of Bad Moon Rising by Credence Clearwater Revival.",
+        description: "In this lesson, Glenn Watt teaches you how to play a one finger \"bar chord\" version of Bad Moon Rising by Creedence Clearwater Revival.",
         youtubeLink: "https://youtu.be/ydfH69uqJ9Q?si=TPhXbN3IzKy-K84S",
         complete: false
     },
@@ -87,13 +87,13 @@ const videos = [
     {
         id: 13,
         title: "Travis Finger Picking",
-        description: "In this beginnger cirgar box guitar lesson, Brent Robitaille teaches you how to fingerpick on your 3 cigar box guitar.",
+        description: "In this beginner cigar box guitar lesson, Brent Robitaille teaches you how to fingerpick on your 3-string cigar box guitar.",
         youtubeLink: "https://youtu.be/U0oNDbegpSo?si=ZVoM3PKdM9oghOei",
         complete: false
     },
     {
         id: 14,
-        title: "Right Hand Figer Picking for Blues",
+        title: "Right Hand Finger Picking for Blues",
         description: "In this lesson, Shane Speal teaches you to develop a deep blues fingerpicking style on a 3-string cigar box guitar.",
         youtubeLink: "https://youtu.be/x99u46oZFJI?si=svg4xfDHUBhGpmHY",
         complete: false
@@ -122,7 +122,7 @@ const videos = [
     {
         id: 18,
         title: "Time, Meter, and Rhythm",
-        description: "In this lesson, Pat Curley teaches music theory fundamentals including Time, Meter, and Rythm.",
+        description: "In this lesson, Pat Curley teaches music theory fundamentals including Time, Meter, and Rhythm.",
         youtubeLink: "https://youtu.be/7gIJy7jE7z8?si=c8TINLEO6aRG4ex2",
         complete: false
     },
@@ -138,13 +138,6 @@ const videos = [
         title: "3 String Country Blues",
         description: "In this lesson, Michael Bianconi teaches a three string cigar box guitar country blues tune.",
         youtubeLink: "https://youtu.be/pC8sfg9QfW0?si=QAenfsFPb8o0CF6t",
-        complete: false
-    },
-    {
-        id: 21,
-        title: "Play The 12 Bar Blues",
-        description: "In this lesson, Geoff Saunders of Crazy Possum Guitars teaches the 12 bar blues.",
-        youtubeLink: "https://youtu.be/GtHdYKJT60I?si=YVPzrxrooC-qL7zT",
         complete: false
     },
     {
@@ -206,7 +199,7 @@ const courses = [
     },
     {
         title: "Learn The Blues",
-        videoIds: [4, 20, 21, 14, 22, 25, 24]
+        videoIds: [4, 20, 14, 22, 25, 24]
     }
 ];
 // Function to display courses and populate the first course on load
@@ -243,9 +236,9 @@ function displayCourses() {
     if (courseTitle && videoId) {
         const course = courses.find(c => c.title === courseTitle);
         if (course) {
-            updateVideoList(course.videoIds);
-            courseTitleElement.textContent = course.title;
             const video = videos.find(v => v.id === videoId);
+            updateVideoList(course.videoIds, !video);
+            courseTitleElement.textContent = course.title;
             if (video) {
                 playVideo(video);
             }
@@ -254,7 +247,7 @@ function displayCourses() {
 }
 
 // Function to update video list based on selected course
-function updateVideoList(videoIds) {
+function updateVideoList(videoIds, autoPlayFirst = true) {
     const videoList = document.getElementById("videoList");
     videoList.innerHTML = ''; // Clear existing video list
 
@@ -312,7 +305,7 @@ function updateVideoList(videoIds) {
     });
 
     // Load the first video from the updated video list into the video player
-    if (videoIds.length > 0) {
+    if (autoPlayFirst && videoIds.length > 0) {
         const firstVideoId = videoIds[0];
         const firstVideo = videos.find(v => v.id === firstVideoId);
         if (firstVideo) {
@@ -421,4 +414,9 @@ function copyToClipboard(text) {
     document.execCommand('copy');
     document.body.removeChild(textField);
     displayMessage("Link copied to clipboard!");
+}
+
+// Hello Bar
+function hideHelloBar() {
+    document.getElementById('helloBar').style.display = 'none';
 }

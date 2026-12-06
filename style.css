@@ -49,22 +49,70 @@ body {
 .modal-body span{
     text-decoration: underline;
 }
+/* Songs page two-column layout & sticky video player */
+.songs-layout {
+    display: block;
+}
+
+.video-column {
+    display: contents;
+}
+
+.songs-layout #videoContainer {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 992px) {
+    .songs-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .video-column {
+        display: block;
+        position: sticky;
+        top: 1rem;
+    }
+
+    .songs-layout #videoContainer {
+        position: relative;
+        top: auto;
+        z-index: auto;
+        box-shadow: none;
+    }
+}
+
+.list-group-item.playing {
+    background-color: #e9ecef;
+    border-left: 4px solid #212529;
+    font-weight: 600;
+}
+
 /* Responsive video player */
 .embed-responsive {
     position: relative;
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
     padding: 0;
     overflow: hidden;
-    min-height:482px;
     background-color: #f1f1f1;
 }
 .ad{
     width:100%;
+    height:100%;
+    object-fit: cover;
     display: inline-block;
 }
 .ad-mobile{
-    max-height:482px;
+    max-height:100%;
+    max-width:100%;
+    object-fit: contain;
 }
 .embed-responsive::before {
     display: block;
@@ -124,4 +172,534 @@ LEARN
     #helloBar p{
         text-align: left;
     }
+}
+
+/*
+=================================================
+CHORD CHART
+=================================================
+*/
+.chord-banner {
+    background: linear-gradient(135deg, #212121 0%, #3a1f2d 100%);
+    color: #fff;
+    padding: 1.5rem 1rem;
+}
+
+.chord-banner-title {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    letter-spacing: 0.06em;
+}
+
+.chord-banner-subtitle {
+    font-family: "Oswald", sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: #e2d9de;
+}
+
+.chord-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #d5d8e0;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.chord-grid-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    min-width: 820px;
+}
+
+.chord-grid-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background-color: #6b6e76;
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    text-align: center;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 2px solid #4d5057;
+}
+
+.note-col-header {
+    width: 68px;
+}
+
+.note-label-cell {
+    background-color: #c8d2ec;
+    color: #1a1e2e;
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.35rem 0.25rem;
+    border-bottom: 1px solid #b3bfdf;
+    user-select: none;
+}
+
+.note-col-left {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    border-right: 1px solid #b3bfdf;
+}
+
+thead .note-col-left {
+    z-index: 6;
+}
+
+.note-col-right {
+    border-left: 1px solid #b3bfdf;
+}
+
+.note-main {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.note-sub {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #394263;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+.chord-cell {
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.35rem 0.15rem;
+    border-bottom: 1px solid #e6e8ef;
+    border-right: 1px solid #f0f1f5;
+    cursor: pointer;
+    transition: background-color 0.12s ease, transform 0.12s ease;
+    background-color: #fff;
+}
+
+.chord-grid-table tbody tr:nth-child(even) .chord-cell {
+    background-color: #fafbfe;
+}
+
+.chord-cell:hover {
+    background-color: #eef3ff !important;
+}
+
+.chord-cell:active {
+    background-color: #dce6ff !important;
+}
+
+.chord-cell.diatonic-highlight {
+    background-color: #fff8db !important;
+    box-shadow: inset 0 0 0 1.5px #e6b800;
+}
+
+.chord-cell.diatonic-highlight:hover {
+    background-color: #fff0b3 !important;
+}
+
+.chord-svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile collapsible note accordion */
+.chord-mobile-accordion .chord-acc-item {
+    border: 1px solid #c5cee5;
+    margin-bottom: 0.45rem;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.chord-mobile-accordion .chord-acc-btn {
+    background-color: #dce3f5;
+    color: #1a1e2e;
+    font-family: "Oswald", sans-serif;
+    padding: 0.65rem 0.9rem;
+    box-shadow: none;
+}
+
+.chord-mobile-accordion .chord-acc-btn:not(.collapsed) {
+    background-color: #c8d2ec;
+    color: #1a1e2e;
+    box-shadow: none;
+}
+
+.chord-acc-note {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.chord-acc-meta {
+    font-family: Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #4a5473;
+}
+
+.chord-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+@media (min-width: 520px) {
+    .chord-mobile-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.chord-mobile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.25rem 0.35rem;
+    border: 1px solid #e2e5ee;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.chord-mobile-card:hover,
+.chord-mobile-card:active {
+    background-color: #eef3ff;
+    border-color: #9ab0e6;
+}
+
+.chord-mobile-card.diatonic-highlight {
+    background-color: #fff8db;
+    border-color: #e6b800;
+}
+
+.chord-mobile-card-title {
+    font-family: "Oswald", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.2rem;
+}
+
+@media (max-width: 991px) {
+    .note-col-right {
+        display: none;
+    }
+    .chord-grid-table {
+        min-width: 720px;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    .chord-table-wrap {
+        display: block !important;
+        overflow: visible !important;
+        border: none;
+        box-shadow: none !important;
+    }
+    .chord-grid-table {
+        min-width: 0;
+        width: 100%;
+    }
+    .note-label-cell,
+    .chord-grid-table thead th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/*
+=================================================
+TUNER MODAL & STANDALONE PWA
+=================================================
+*/
+.tuner-modal-content {
+    background: #1a1a1f;
+    color: #f8f9fa;
+    border: 1px solid #32343d;
+}
+
+.tuner-standalone-body {
+    background: linear-gradient(160deg, #16161b 0%, #261922 100%);
+    color: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem 1rem;
+}
+
+.tuner-standalone-wrapper {
+    width: 100%;
+    max-width: 460px;
+}
+
+.tuner-app-brand {
+    font-family: "Oswald", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    color: #fff;
+}
+
+.tuner-app-brand span {
+    font-weight: 200;
+    color: #f0b429;
+}
+
+.tuner-shell.tuner-standalone {
+    background: rgba(26, 26, 31, 0.92);
+    border: 1px solid #343640;
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.tuner-select {
+    background-color: #272932;
+    color: #fff;
+    border-color: #444755;
+    width: auto;
+    max-width: 100%;
+}
+
+.tuner-select:focus {
+    background-color: #272932;
+    color: #fff;
+    border-color: #f0b429;
+    box-shadow: 0 0 0 0.2rem rgba(240, 180, 41, 0.25);
+}
+
+.tuner-display {
+    background: #121318;
+    border: 1px solid #2c2e38;
+    border-radius: 12px;
+    padding: 1.15rem 1rem 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.tuner-status-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #2b2d36;
+    color: #b8bcc8;
+    margin-bottom: 0.45rem;
+}
+
+.tuner-status-pill.listening {
+    background: #1f3347;
+    color: #7cc4ff;
+}
+
+.tuner-status-pill.in-tune {
+    background: #143d27;
+    color: #4ade80;
+}
+
+.tuner-status-pill.flat,
+.tuner-status-pill.sharp {
+    background: #422b15;
+    color: #fbbf24;
+}
+
+.tuner-status-pill.error {
+    background: #471c22;
+    color: #f87171;
+}
+
+.tuner-note-readout {
+    font-family: "Oswald", sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #e9ecef;
+    margin: 0.25rem 0;
+    transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+
+.tuner-note-readout.in-tune {
+    color: #4ade80;
+    text-shadow: 0 0 18px rgba(74, 222, 128, 0.45);
+}
+
+.tuner-note-readout.close {
+    color: #fbbf24;
+}
+
+.tuner-note-readout.off {
+    color: #f87171;
+}
+
+.tuner-freq-readout {
+    font-size: 0.82rem;
+    color: #9ea3b0;
+}
+
+.tuner-gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: #8f95a5;
+    margin-bottom: 0.35rem;
+}
+
+.tuner-gauge-center-label {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+.tuner-meter-track {
+    position: relative;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b1d24 0%, #3a2e1a 35%, #193826 50%, #3a2e1a 65%, #3b1d24 100%);
+    border: 1px solid #353844;
+    overflow: hidden;
+}
+
+.tuner-meter-zone {
+    position: absolute;
+    left: 44%;
+    width: 12%;
+    top: 0;
+    bottom: 0;
+    background: rgba(74, 222, 128, 0.22);
+}
+
+.tuner-meter-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    transform: translateX(-50%);
+}
+
+.tuner-meter-needle {
+    position: absolute;
+    left: 50%;
+    top: 1px;
+    bottom: 1px;
+    width: 6px;
+    border-radius: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+    transition: left 0.06s linear, background-color 0.12s ease;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.tuner-meter-needle.in-tune {
+    background: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+}
+
+.tuner-meter-needle.close {
+    background: #fbbf24;
+}
+
+.tuner-meter-needle.off {
+    background: #f87171;
+}
+
+.tuner-cents-readout {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #d1d5db;
+    margin-top: 0.35rem;
+}
+
+.tuner-section-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #9ea3b0;
+}
+
+.tuner-auto-btn {
+    color: #9ea3b0;
+    font-size: 0.78rem;
+}
+
+.tuner-auto-btn.active {
+    color: #f0b429;
+    font-weight: 700;
+}
+
+.tuner-strings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    gap: 0.5rem;
+}
+
+.tuner-string-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.55rem 0.35rem;
+    border-radius: 8px;
+    border: 1px solid #353844;
+    background: #23252e;
+    color: #f8f9fa;
+    cursor: pointer;
+    transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+}
+
+.tuner-string-btn:hover {
+    background: #2d303c;
+    border-color: #6c7286;
+}
+
+.tuner-string-btn.locked {
+    border-color: #f0b429;
+    background: #332c1d;
+}
+
+.tuner-string-btn.detected {
+    border-color: #7cc4ff;
+    background: #1c2c3d;
+}
+
+.tuner-string-btn.in-tune {
+    border-color: #4ade80;
+    background: #143d27;
+}
+
+.tuner-str-num {
+    font-size: 0.68rem;
+    color: #9ea3b0;
+    text-transform: uppercase;
+}
+
+.tuner-str-note {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.tuner-str-hz {
+    font-size: 0.68rem;
+    color: #8f95a5;
 }
