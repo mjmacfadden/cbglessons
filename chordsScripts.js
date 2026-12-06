@@ -325,38 +325,39 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const freq = 440 * Math.pow(2, (midi - 69) / 12);
 
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
-
-        osc1.type = 'triangle';
-        osc1.frequency.setValueAtTime(freq, startTime);
-
-        osc2.type = 'sawtooth';
-        osc2.frequency.setValueAtTime(freq, startTime);
+        const comp = ctx.createDynamicsCompressor();
 
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(Math.min(freq * 6, 4200), startTime);
-        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 300), startTime + duration);
+        filter.frequency.setValueAtTime(Math.min(freq * 9, 4400), startTime);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.5, 550), startTime + duration);
 
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.18, startTime + 0.012);
+        gain.gain.linearRampToValueAtTime(0.45, startTime + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
 
-        const osc2Gain = ctx.createGain();
-        osc2Gain.gain.value = 0.25;
+        const harmonics = [
+            { mult: 1, type: 'triangle', vol: 0.55 },
+            { mult: 2, type: 'triangle', vol: 0.42 },
+            { mult: 3, type: 'sine',     vol: 0.22 }
+        ];
 
-        osc1.connect(filter);
-        osc2.connect(osc2Gain);
-        osc2Gain.connect(filter);
+        harmonics.forEach(h => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = h.type;
+            osc.frequency.setValueAtTime(freq * h.mult, startTime);
+            g.gain.value = h.vol;
+            osc.connect(g);
+            g.connect(filter);
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.05);
+        });
+
         filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc1.start(startTime);
-        osc2.start(startTime);
-        osc1.stop(startTime + duration + 0.05);
-        osc2.stop(startTime + duration + 0.05);
+        gain.connect(comp);
+        comp.connect(ctx.destination);
     }
 
     function playChord(frets, midiTuning, arpeggio = false) {

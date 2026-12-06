@@ -259,40 +259,47 @@
             if (!ctx) return;
 
             // Briefly pause mic readout so tuner doesn't react to its own speaker
-            muteMicUntil = performance.now() + 1300;
+            muteMicUntil = performance.now() + 1800;
 
             const now = ctx.currentTime;
             const freq = midiToFreq(midi);
-            const osc1 = ctx.createOscillator();
-            const osc2 = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
-            const osc2Gain = ctx.createGain();
+            const duration = 1.9;
 
-            osc1.type = 'triangle';
-            osc1.frequency.setValueAtTime(freq, now);
-            osc2.type = 'sawtooth';
-            osc2.frequency.setValueAtTime(freq, now);
-            osc2Gain.gain.value = 0.2;
+            // Layer fundamental + 2nd/3rd/4th harmonics so low CBG notes (G2/E2) project clearly on phone speakers
+            const master = ctx.createGain();
+            const filter = ctx.createBiquadFilter();
+            const comp = ctx.createDynamicsCompressor();
 
             filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(Math.min(freq * 5, 3600), now);
-            filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.3, 280), now + 1.4);
+            filter.frequency.setValueAtTime(Math.min(freq * 10, 4200), now);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.8, 650), now + duration);
 
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.4);
+            master.gain.setValueAtTime(0.0001, now);
+            master.gain.linearRampToValueAtTime(0.75, now + 0.015);
+            master.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
-            osc1.connect(filter);
-            osc2.connect(osc2Gain);
-            osc2Gain.connect(filter);
-            filter.connect(gain);
-            gain.connect(ctx.destination);
+            const harmonics = [
+                { mult: 1, type: 'triangle', vol: 0.55 },
+                { mult: 2, type: 'triangle', vol: 0.45 },
+                { mult: 3, type: 'sine',     vol: 0.25 },
+                { mult: 4, type: 'sine',     vol: 0.12 }
+            ];
 
-            osc1.start(now);
-            osc2.start(now);
-            osc1.stop(now + 1.45);
-            osc2.stop(now + 1.45);
+            harmonics.forEach(h => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = h.type;
+                osc.frequency.setValueAtTime(freq * h.mult, now);
+                g.gain.value = h.vol;
+                osc.connect(g);
+                g.connect(filter);
+                osc.start(now);
+                osc.stop(now + duration + 0.05);
+            });
+
+            filter.connect(master);
+            master.connect(comp);
+            comp.connect(ctx.destination);
         }
 
         function populatePresets(preferredId) {

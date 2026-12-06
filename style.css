@@ -935,10 +935,17 @@ thead .note-col-left {
     border: 1px solid #32343d !important;
 }
 
+html.tuner-standalone-html {
+    background-color: #0b141a !important;
+    min-height: 100%;
+}
+
 .tuner-standalone-body {
     background: linear-gradient(160deg, #0b141a 0%, #122a33 55%, #0e1e26 100%);
+    background-color: #0b141a;
     color: #f8f9fa;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
