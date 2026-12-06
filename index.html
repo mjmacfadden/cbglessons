@@ -7,92 +7,108 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-9TEPP3727T');
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Other meta tags and title -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c1116">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta property="og:image" content="img/cbglessons.png">
     <meta property="og:description" content="Your favorite cigar box guitar lessons in one spot.">
-    <title>CBG Lessons</title>
+    <title>CBG Lessons — Song Tutorials</title>
+    <!-- Theme init (prevents flash) -->
+    <script src="theme.js"></script>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css">
     <!-- Custom Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <!-- Hello Bar -->
     <div class="alert alert-primary text-center mb-0" id="helloBar">
         <button type="button" class="btn-close" onclick="hideHelloBar();"></button>
-        <p>Welcome to CBGLessons.com! We're just getting started, so come back soon for more.</p>
+        <p>Welcome to CBGLessons.com! Explore 320+ cigar box guitar tutorials, interactive chords, scales, and a built-in tuner.</p>
     </div>
 
     <!-- Navbar -->
-    <nav class="navbar bg-light navbar-expand-lg">
+    <nav class="navbar site-navbar navbar-expand-lg">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">CBG<span>LESSONS</span></a>
-            <div class="nav-buttons">
-                <a href="learn.html"><button class="btn btn-sm btn-outline-dark me-2">BEGINNER LESSONS</button></a>
-                <a href="chords.html"><button class="btn btn-sm btn-outline-dark me-2">CHORD CHART</button></a>
-                <button type="button" class="btn btn-sm btn-outline-dark me-2" data-open-tuner><i class="bi bi-soundwave me-1"></i>TUNER</button>
-                <!-- Share Button -->
-                <i id="shareButton" class="bi bi-share"></i>
-                <!-- Button to trigger the modal -->
-                <a data-bs-toggle="modal" data-bs-target="#exampleModal" class="link-dark">
-                    <i class="bi bi-question-circle"></i>
-                </a>
+            <div class="nav-buttons d-flex align-items-center flex-wrap gap-1">
+                <a href="index.html" class="btn btn-sm nav-pill-btn active">Songs</a>
+                <a href="learn.html" class="btn btn-sm nav-pill-btn">Courses</a>
+                <a href="chords.html" class="btn btn-sm nav-pill-btn">Chords &amp; Scales</a>
+                <button type="button" class="btn btn-sm nav-pill-btn" data-open-tuner><i class="bi bi-soundwave me-1"></i>Tuner</button>
+                <button type="button" class="btn btn-sm nav-pill-btn" data-open-metronome><i class="bi bi-stopwatch me-1"></i>Beat</button>
+                <button type="button" class="btn btn-sm nav-icon-btn" data-theme-toggle aria-label="Toggle dark mode"><i class="bi bi-moon-stars-fill"></i></button>
+                <button type="button" class="btn btn-sm nav-icon-btn" id="shareButton" title="Share current song" aria-label="Share"><i class="bi bi-share"></i></button>
+                <button type="button" class="btn btn-sm nav-icon-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" title="About CBG Lessons" aria-label="About"><i class="bi bi-question-circle"></i></button>
             </div>
         </div>
     </nav>
-    <div class="container mt-4">
+
+    <div class="container my-4">
         <div class="songs-layout">
             <div class="video-column">
                 <!-- Video Player -->
                 <div class="embed-responsive embed-responsive-16by9 mb-3 d-flex align-items-center justify-content-center" id="videoContainer">
-                    <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
-                    <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="Reach cigar box guitar enthusiasts directly by advertising on our premier lessons website! Capture the attention of visitors as soon as they land on our site with a prominent, year-long ad display for only $100!  Interested? Email Mike Macfadden at: mikemacfadden@gmail.com">
+                    <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="CBG Lessons Video Player">
+                    <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="CBG Lessons Video Player">
                 </div>
 
-                <!-- Song Info -->
-                <div id="songInfo"></div>
+                <!-- Song Info Card -->
+                <div id="songInfo" class="song-info-card"></div>
             </div>
 
             <div class="list-column">
-                <!-- Search Bar -->
-                <div class="mb-3">
-                    <input type="text" class="form-control" id="searchInput" placeholder="Search songs...">
+                <!-- Search + Shuffle Row -->
+                <div class="input-group mb-2">
+                    <span class="input-group-text search-icon-addon"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search title, artist, tag...">
+                    <button class="btn btn-outline-secondary" type="button" id="shuffleSongBtn" title="Play a random song">
+                        <i class="bi bi-shuffle"></i>
+                    </button>
                 </div>
 
-                <!-- Filter Buttons -->
-                <div class="mb-3 d-flex flex-wrap gap-1">
-                    <button class="btn btn-sm btn-outline-dark filter-btn favorite" data-tag="favorited">Favorited <i class="bi bi-star"></i></button>
-                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#rock">#Rock</button>
-                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#blues">#Blues</button>
-                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#cbg">#CBG</button>
-                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#3string">#3-String</button>
-                    <button class="btn btn-sm btn-outline-dark filter-btn" data-tag="#4string">#4-String</button>
-                    <!-- Add more buttons for other tags as needed -->
+                <!-- Instructor Filter + Song Count -->
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                    <select id="instructorSelect" class="form-select form-select-sm" style="max-width: 210px;" aria-label="Filter by instructor">
+                        <option value="">All Instructors</option>
+                    </select>
+                    <span class="small text-muted fw-medium" id="songCountBadge">Loading...</span>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="mb-3 d-flex flex-wrap gap-1" id="filterBar">
+                    <button class="btn btn-sm filter-btn" data-tag="favorited"><i class="bi bi-star-fill text-warning me-1"></i>Favorited</button>
+                    <button class="btn btn-sm filter-btn" data-tag="learned"><i class="bi bi-check-circle-fill text-success me-1"></i>Learned</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#rock">#Rock</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#blues">#Blues</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#country">#Country</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#beginner">#Beginner</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#slide">#Slide</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#3string">#3-String</button>
+                    <button class="btn btn-sm filter-btn" data-tag="#4string">#4-String</button>
                 </div>
 
                 <!-- Song List -->
-                <ul class="list-group" id="songList"></ul>
+                <ul class="list-group song-list-group" id="songList"></ul>
             </div>
         </div>
     </div>
 
     <div class="container my-5">
         <div class="row text-center">
-            <div class="col-lg-8 offset-lg-2"> 
+            <div class="col-lg-8 offset-lg-2">
                 <p>
-                    <a class="btn btn-dark" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
-                    Suggest a Tutorial
+                    <a class="btn btn-accent" data-bs-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                        <i class="bi bi-plus-circle me-1"></i>Suggest a Tutorial
                     </a>
                 </p>
                 <div class="collapse" id="collapseExample">
@@ -104,7 +120,7 @@
         </div>
     </div>
 
-    <!-- Bootstrap Modal -->
+    <!-- About Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -113,22 +129,22 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                        <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
-                        <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
-                        
+                    <p>The content featured on this website is <span>NOT ENDORSED</span> by the creators. Instead, it is one man's attempt to aggregate, organize, and in some cases sequence the best Cigar Box Guitar tutorials on the internet.</p>
+                    <p>If you have any questions or comments, please reach out to Mike Macfadden on <a href="https://www.facebook.com/mike.macfadden.7/" target="_blank">Facebook</a> or <a href="https://x.com/mjmacfadden" target="_blank">Twitter/X</a>.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <!-- Add additional buttons or actions here -->
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap JS (required for some Bootstrap features) -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JavaScript -->
+    <!-- Song Data & Scripts -->
+    <script src="songsData.js"></script>
     <script src="scripts.js"></script>
     <script src="tuner.js"></script>
+    <script src="metronome.js"></script>
 </body>
 </html>

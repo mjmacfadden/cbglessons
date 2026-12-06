@@ -39,16 +39,16 @@
         return `${name}${octave}`;
     }
 
-    // YIN pitch detection (optimized for guitar/CBG range 75Hz - 650Hz)
+    // YIN pitch detection (optimized for guitar/CBG range 65Hz - 650Hz, mobile-mic sensitive)
     function detectPitchYIN(buffer, sampleRate) {
         const size = buffer.length;
         const half = Math.floor(size / 2);
 
-        // RMS silence gate
+        // RMS silence gate (sensitive enough for phone microphones)
         let rms = 0;
         for (let i = 0; i < size; i++) rms += buffer[i] * buffer[i];
         rms = Math.sqrt(rms / size);
-        if (rms < 0.012) return null;
+        if (rms < 0.003) return { freq: null, rms };
 
         const minTau = Math.max(2, Math.floor(sampleRate / 650));
         const maxTau = Math.min(half - 1, Math.floor(sampleRate / 65));
@@ -72,7 +72,7 @@
             cmndf[tau] = runningSum > 0 ? (diff[tau] * tau) / runningSum : 1;
         }
 
-        const threshold = 0.16;
+        const threshold = 0.2;
         let tauEstimate = -1;
         for (let tau = minTau; tau <= maxTau; tau++) {
             if (cmndf[tau] < threshold) {
@@ -84,7 +84,7 @@
             }
         }
 
-        if (tauEstimate === -1) return null;
+        if (tauEstimate === -1) return { freq: null, rms };
 
         // Parabolic interpolation for sub-sample accuracy
         let betterTau = tauEstimate;
@@ -99,7 +99,7 @@
         }
 
         const freq = sampleRate / betterTau;
-        return (freq >= 60 && freq <= 700) ? freq : null;
+        return { freq: (freq >= 60 && freq <= 700) ? freq : null, rms };
     }
 
     function buildTunerUIHtml(isStandalone) {
@@ -119,6 +119,9 @@
                     <div class="tuner-status-pill" id="tunerStatusPill">Starting Microphone...</div>
                     <div class="tuner-note-readout" id="tunerNoteReadout">--</div>
                     <div class="tuner-freq-readout" id="tunerFreqReadout">Target: G-D-G (Open G)</div>
+                    <div class="tuner-input-meter" title="Microphone input level">
+                        <div class="tuner-input-meter-fill" id="tunerInputMeter"></div>
+                    </div>
 
                     <!-- Semicircle / Bar Gauge -->
                     <div class="tuner-gauge-wrap my-3">
@@ -149,11 +152,11 @@
                 <div class="tuner-footer-actions mt-3 pt-3 border-top border-secondary d-flex flex-wrap align-items-center justify-content-between gap-2">
                     ${isStandalone
                         ? `<a href="index.html" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-left me-1"></i>Back to CBG Lessons</a>
-                           <button type="button" class="btn btn-sm btn-warning fw-semibold" id="tunerInstallBtn">
+                           <button type="button" class="btn btn-sm btn-accent fw-semibold" id="tunerInstallBtn">
                                <i class="bi bi-download me-1"></i>Install App
                            </button>`
                         : `<span class="small text-secondary">Want the tuner on your home screen?</span>
-                           <a href="tuner.html" class="btn btn-sm btn-outline-warning">
+                           <a href="tuner.html" class="btn btn-sm btn-accent">
                                <i class="bi bi-phone me-1"></i>Open Standalone App
                            </a>`
                     }
@@ -181,7 +184,7 @@
                         <div class="modal-content tuner-modal-content">
                             <div class="modal-header border-secondary">
                                 <h5 class="modal-title fw-bold text-white" id="cbgTunerModalLabel">
-                                    <i class="bi bi-soundwave me-2 text-warning"></i>CBG Tuner
+                                    <i class="bi bi-soundwave me-2" style="color: #30BDB7;"></i>CBG Tuner
                                 </h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
@@ -215,6 +218,8 @@
         let isListening = false;
         let audioCtx = null;
         let analyser = null;
+        let silentGain = null;
+        let micSource = null;
         let micStream = null;
         let rafId = null;
         let timeData = null;
@@ -230,6 +235,7 @@
         const statusPill = document.getElementById('tunerStatusPill');
         const noteReadout = document.getElementById('tunerNoteReadout');
         const freqReadout = document.getElementById('tunerFreqReadout');
+        const inputMeterEl = document.getElementById('tunerInputMeter');
         const needleEl = document.getElementById('tunerNeedle');
         const centsReadout = document.getElementById('tunerCentsReadout');
         const stringsGrid = document.getElementById('tunerStringsGrid');
@@ -367,36 +373,70 @@
             }
         }
 
-        // Microphone start/stop
+        // Microphone start/stop (mobile Safari & Android Chrome hardened)
         async function startMic() {
-            if (isListening) return;
+            if (isListening) {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    try { await audioCtx.resume(); } catch {}
+                }
+                return;
+            }
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 statusPill.textContent = 'Microphone requires HTTPS or localhost';
                 statusPill.className = 'tuner-status-pill error';
                 return;
             }
             try {
+                // Create/resume AudioContext synchronously inside user gesture if possible
                 const ctx = ensureAudioCtx();
-                micStream = await navigator.mediaDevices.getUserMedia({
-                    audio: {
-                        echoCancellation: false,
-                        noiseSuppression: false,
-                        autoGainControl: false
-                    }
-                });
-                const source = ctx.createMediaStreamSource(micStream);
+                if (ctx && ctx.state === 'suspended') {
+                    ctx.resume().catch(() => {});
+                }
+
+                // Request mic with raw audio constraints, falling back to { audio: true } on mobile Safari
+                try {
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: {
+                            echoCancellation: false,
+                            noiseSuppression: false,
+                            autoGainControl: false
+                        }
+                    });
+                } catch (constraintErr) {
+                    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                }
+
+                // Re-resume AudioContext after permission prompt resolves (critical for iOS Safari)
+                if (ctx && ctx.state === 'suspended') {
+                    await ctx.resume();
+                }
+
+                micSource = ctx.createMediaStreamSource(micStream);
                 analyser = ctx.createAnalyser();
                 analyser.fftSize = 4096;
-                source.connect(analyser);
-                timeData = new Float32Array(analyser.fftSize);
+                analyser.smoothingTimeConstant = 0;
 
+                // Connect through a 0-gain node to destination so WebKit/iOS always pulls audio frames
+                silentGain = ctx.createGain();
+                silentGain.gain.value = 0;
+                micSource.connect(analyser);
+                analyser.connect(silentGain);
+                silentGain.connect(ctx.destination);
+
+                timeData = new Float32Array(analyser.fftSize);
                 isListening = true;
-                statusPill.textContent = 'Listening — Pluck a string';
-                statusPill.className = 'tuner-status-pill listening';
+
+                if (ctx.state === 'suspended') {
+                    statusPill.textContent = 'Tap here to activate audio';
+                    statusPill.className = 'tuner-status-pill flat';
+                } else {
+                    statusPill.textContent = 'Listening — Pluck a string';
+                    statusPill.className = 'tuner-status-pill listening';
+                }
 
                 tick();
             } catch (err) {
-                statusPill.textContent = 'Mic blocked — Tap here to retry';
+                statusPill.textContent = 'Tap here to allow microphone';
                 statusPill.className = 'tuner-status-pill error';
             }
         }
@@ -407,11 +447,23 @@
                 cancelAnimationFrame(rafId);
                 rafId = null;
             }
+            if (micSource) {
+                try { micSource.disconnect(); } catch {}
+                micSource = null;
+            }
+            if (analyser) {
+                try { analyser.disconnect(); } catch {}
+                analyser = null;
+            }
+            if (silentGain) {
+                try { silentGain.disconnect(); } catch {}
+                silentGain = null;
+            }
             if (micStream) {
                 micStream.getTracks().forEach(track => track.stop());
                 micStream = null;
             }
-            analyser = null;
+            if (inputMeterEl) inputMeterEl.style.width = '0%';
             resetDisplay();
         }
 
@@ -422,8 +474,20 @@
             const now = performance.now();
             if (now < muteMicUntil) return;
 
+            if (audioCtx && audioCtx.state === 'suspended') {
+                statusPill.textContent = 'Tap here to activate audio';
+                statusPill.className = 'tuner-status-pill flat';
+                return;
+            }
+
             analyser.getFloatTimeDomainData(timeData);
-            const freq = detectPitchYIN(timeData, audioCtx.sampleRate);
+            const { freq, rms } = detectPitchYIN(timeData, audioCtx.sampleRate);
+
+            // Update live mic input level bar
+            if (inputMeterEl) {
+                const levelPct = Math.min(100, Math.round(rms * 650));
+                inputMeterEl.style.width = `${levelPct}%`;
+            }
 
             if (!freq) {
                 if (lastDetectedAt && (now - lastDetectedAt > 1200)) {
@@ -512,7 +576,7 @@
         });
         statusPill.style.cursor = 'pointer';
         statusPill.addEventListener('click', () => {
-            if (!isListening) startMic();
+            startMic();
         });
 
         if (modalEl) {

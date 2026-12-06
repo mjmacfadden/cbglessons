@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbg-tuner-v1';
+const CACHE_NAME = 'cbg-tuner-v2';
 const ASSETS = [
     './tuner.html',
     './tuner.js',

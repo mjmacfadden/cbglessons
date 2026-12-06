@@ -202,29 +202,72 @@ const courses = [
         videoIds: [4, 20, 14, 22, 25, 24]
     }
 ];
+let activeCourseObj = courses[0];
+let activeVideoId = null;
+
+function getCourseProgress(course) {
+    const total = course.videoIds.length;
+    const completed = course.videoIds.filter(id => localStorage.getItem(`video_${id}_completed`) === 'true').length;
+    const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+    return { completed, total, pct };
+}
+
+function refreshProgressUI() {
+    if (activeCourseObj) {
+        const { completed, total, pct } = getCourseProgress(activeCourseObj);
+        const textEl = document.getElementById('activeCourseProgressText');
+        const barEl = document.getElementById('activeCourseProgressBar');
+        if (textEl) textEl.textContent = `${completed}/${total} done`;
+        if (barEl) barEl.style.width = `${pct}%`;
+    }
+    document.querySelectorAll('#courses .course-item').forEach((item, idx) => {
+        const course = courses[idx];
+        if (!course) return;
+        const { completed, total, pct } = getCourseProgress(course);
+        const badge = item.querySelector('.course-progress-meta');
+        const bar = item.querySelector('.progress-bar');
+        if (badge) badge.textContent = `${completed} / ${total} completed`;
+        if (bar) bar.style.width = `${pct}%`;
+        item.classList.toggle('playing', activeCourseObj && course.title === activeCourseObj.title);
+    });
+}
+
 // Function to display courses and populate the first course on load
 function displayCourses() {
     const coursesList = document.getElementById("courses");
     const courseTitleElement = document.getElementById("course");
+    coursesList.className = 'list-group';
 
     // Populate courses list
     courses.forEach((course, index) => {
         const courseItem = document.createElement("li");
-        courseItem.textContent = course.title;
         courseItem.classList.add('list-group-item', 'course-item');
         courseItem.setAttribute("data-video-ids", course.videoIds.join(','));
+        const { completed, total, pct } = getCourseProgress(course);
+        courseItem.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="fw-semibold">${course.title}</span>
+                <span class="small text-muted course-progress-meta">${completed} / ${total} completed</span>
+            </div>
+            <div class="progress course-progress-bar">
+                <div class="progress-bar bg-success" role="progressbar" style="width: ${pct}%"></div>
+            </div>
+        `;
         courseItem.addEventListener("click", () => {
+            activeCourseObj = course;
             updateVideoList(course.videoIds);
             courseTitleElement.textContent = course.title;
-            updateURLWithCourseAndVideo(course.title, course.videoIds[0]); // Update URL with course title and first video ID
+            updateURLWithCourseAndVideo(course.title, course.videoIds[0]);
+            refreshProgressUI();
         });
         coursesList.appendChild(courseItem);
 
         // Display the first course on page load if no URL params are present
         if (index === 0 && !window.location.search) {
-            updateVideoList(course.videoIds); // Populate video list for the first course
-            courseTitleElement.textContent = course.title; // Set course title
-            updateURLWithCourseAndVideo(course.title, course.videoIds[0]); // Update URL with course title and first video ID
+            activeCourseObj = course;
+            updateVideoList(course.videoIds);
+            courseTitleElement.textContent = course.title;
+            updateURLWithCourseAndVideo(course.title, course.videoIds[0]);
         }
     });
 
@@ -236,6 +279,7 @@ function displayCourses() {
     if (courseTitle && videoId) {
         const course = courses.find(c => c.title === courseTitle);
         if (course) {
+            activeCourseObj = course;
             const video = videos.find(v => v.id === videoId);
             updateVideoList(course.videoIds, !video);
             courseTitleElement.textContent = course.title;
@@ -244,6 +288,7 @@ function displayCourses() {
             }
         }
     }
+    refreshProgressUI();
 }
 
 // Function to update video list based on selected course
@@ -300,6 +345,7 @@ function updateVideoList(videoIds, autoPlayFirst = true) {
                     completionIcon.classList.add('bi-check-circle');
                     completionIcon.style.color = 'inherit';
                 }
+                refreshProgressUI();
             });
         }
     });
@@ -321,6 +367,11 @@ function saveVideoCompletionStatus(videoId, completed) {
 
 // Function to play selected video and update the URL
 function playVideo(video) {
+    activeVideoId = video.id;
+    document.querySelectorAll('#videoList .list-group-item').forEach(item => {
+        item.classList.toggle('playing', item.getAttribute('data-id') === String(video.id));
+    });
+
     const videoId = getYouTubeVideoId(video.youtubeLink);
     const embedUrl = `https://www.youtube.com/embed/${videoId}`;
 

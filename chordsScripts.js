@@ -229,22 +229,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Nut or base fret indicator
         if (baseFret === 1) {
-            svg += `<line x1="${padLeft - 1}" y1="${padTop}" x2="${padLeft + gridW + 1}" y2="${padTop}" stroke="#1E1E1E" stroke-width="${large ? 5 : 3}" stroke-linecap="square" />`;
+            svg += `<line x1="${padLeft - 1}" y1="${padTop}" x2="${padLeft + gridW + 1}" y2="${padTop}" stroke="var(--diagram-ink, #1E1E1E)" stroke-width="${large ? 5 : 3}" stroke-linecap="square" />`;
         } else {
-            svg += `<line x1="${padLeft}" y1="${padTop}" x2="${padLeft + gridW}" y2="${padTop}" stroke="#555" stroke-width="${large ? 2 : 1.2}" />`;
-            svg += `<text x="${padLeft - (large ? 14 : 6)}" y="${padTop + fretSpacing * 0.68}" text-anchor="end" font-size="${large ? 15 : 9}" font-weight="700" fill="#333">${baseFret}</text>`;
+            svg += `<line x1="${padLeft}" y1="${padTop}" x2="${padLeft + gridW}" y2="${padTop}" stroke="var(--diagram-muted, #555)" stroke-width="${large ? 2 : 1.2}" />`;
+            svg += `<text x="${padLeft - (large ? 14 : 6)}" y="${padTop + fretSpacing * 0.68}" text-anchor="end" font-size="${large ? 15 : 9}" font-weight="700" fill="var(--diagram-ink, #333)">${baseFret}</text>`;
         }
 
         // Horizontal fret lines
         for (let f = 1; f <= numFrets; f++) {
             const y = padTop + f * fretSpacing;
-            svg += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + gridW}" y2="${y}" stroke="#888" stroke-width="${large ? 1.5 : 1}" />`;
+            svg += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + gridW}" y2="${y}" stroke="var(--diagram-fret, #888)" stroke-width="${large ? 1.5 : 1}" />`;
         }
 
         // Vertical string lines
         for (let s = 0; s < n; s++) {
             const x = padLeft + s * stringSpacing;
-            svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + gridH}" stroke="#333" stroke-width="${large ? 2 : 1.2}" />`;
+            svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + gridH}" stroke="var(--diagram-string, #333)" stroke-width="${large ? 2 : 1.2}" />`;
         }
 
         // Detect barre at minFret (2+ strings at minFret and no lower fretted notes in between)
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const y = padTop + (minFret - baseFret + 0.5) * fretSpacing;
             const x1 = padLeft + barreStart * stringSpacing;
             const x2 = padLeft + barreEnd * stringSpacing;
-            svg += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#1E1E1E" stroke-width="${large ? 16 : 7}" stroke-linecap="round" />`;
+            svg += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="var(--diagram-ink, #1E1E1E)" stroke-width="${large ? 16 : 7}" stroke-linecap="round" />`;
         }
 
         // Draw open markers and fretted dots
@@ -289,18 +289,18 @@ document.addEventListener('DOMContentLoaded', function() {
             if (f === 0) {
                 const oy = padTop - (large ? 14 : 6.5);
                 const or = large ? 6.5 : 3.2;
-                svg += `<circle cx="${x}" cy="${oy}" r="${or}" fill="none" stroke="#1E1E1E" stroke-width="${large ? 2.2 : 1.4}" />`;
+                svg += `<circle cx="${x}" cy="${oy}" r="${or}" fill="none" stroke="var(--diagram-ink, #1E1E1E)" stroke-width="${large ? 2.2 : 1.4}" />`;
             } else {
                 const y = padTop + (f - baseFret + 0.5) * fretSpacing;
-                svg += `<circle cx="${x}" cy="${y}" r="${dotR}" fill="#1E1E1E" />`;
+                svg += `<circle cx="${x}" cy="${y}" r="${dotR}" fill="var(--diagram-ink, #1E1E1E)" />`;
                 if (large) {
-                    svg += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${noteName}</text>`;
+                    svg += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diagram-dot-text, #fff)">${noteName}</text>`;
                 }
             }
 
             // Bottom fret number / string label
             const labelY = padTop + gridH + (large ? 20 : 10.5);
-            svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="${large ? 12 : 8}" fill="#555">${f === 0 ? '0' : f}</text>`;
+            svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="${large ? 12 : 8}" fill="var(--diagram-muted, #555)">${f === 0 ? '0' : f}</text>`;
         }
 
         svg += '</svg>';
@@ -460,7 +460,7 @@ document.addEventListener('DOMContentLoaded', function() {
             accBtn.setAttribute('aria-controls', collapseId);
             accBtn.innerHTML = `
                 <span class="chord-acc-note">${note.name}</span>
-                ${hasDiatonic ? '<span class="badge bg-warning text-dark ms-2">In Key</span>' : ''}
+                ${hasDiatonic ? '<span class="badge ms-2" style="background: var(--cbg-accent-gradient); color: var(--cbg-accent-ink);">In Key</span>' : ''}
                 <span class="chord-acc-meta ms-auto me-2">${CHORDS.length} chords</span>
             `;
             accHeader.appendChild(accBtn);
@@ -530,7 +530,177 @@ document.addEventListener('DOMContentLoaded', function() {
             chordMobileAccordion.appendChild(accItem);
         });
 
+        renderScaleFretboard();
+        render12BarBlues();
         syncUrl();
+    }
+
+    // =========================================================
+    // INTERACTIVE SCALE & FRETBOARD EXPLORER
+    // =========================================================
+    const SCALES = {
+        blues:      { name: 'Blues Scale',      intervals: [0, 3, 5, 6, 7, 10], blueNote: 6 },
+        minPent:    { name: 'Minor Pentatonic', intervals: [0, 3, 5, 7, 10],    blueNote: -1 },
+        majPent:    { name: 'Major Pentatonic', intervals: [0, 2, 4, 7, 9],     blueNote: -1 },
+        major:      { name: 'Major Scale',      intervals: [0, 2, 4, 5, 7, 9, 11], blueNote: -1 },
+        mixolydian: { name: 'Mixolydian',       intervals: [0, 2, 4, 5, 7, 9, 10], blueNote: -1 }
+    };
+
+    const scaleRootSelect = document.getElementById('scaleRootSelect');
+    const scaleTypeSelect = document.getElementById('scaleTypeSelect');
+    const scaleFretboardMount = document.getElementById('scaleFretboardMount');
+
+    function renderScaleFretboard() {
+        if (!scaleFretboardMount) return;
+        const rootPc = parseInt(scaleRootSelect.value, 10);
+        const scale = SCALES[scaleTypeSelect.value] || SCALES.blues;
+        const scalePcs = new Set(scale.intervals.map(i => (rootPc + i) % 12));
+        const bluePc = scale.blueNote >= 0 ? (rootPc + scale.blueNote) % 12 : -1;
+
+        const numFrets = 12;
+        // High string on top (standard tab orientation)
+        const stringsTopDown = [...currentTuning.midi].reverse();
+        const labelsTopDown = [...currentTuning.labels].reverse();
+        const inlays = new Set([3, 5, 7, 9, 12]);
+
+        let html = '<table class="fretboard-table"><thead><tr><th class="fb-open-head">Open</th>';
+        for (let f = 1; f <= numFrets; f++) {
+            html += `<th class="fb-fret-head${inlays.has(f) ? ' has-inlay' : ''}">${f}</th>`;
+        }
+        html += '</tr></thead><tbody>';
+
+        stringsTopDown.forEach((openMidi, sIdx) => {
+            html += `<tr>`;
+            for (let f = 0; f <= numFrets; f++) {
+                const midi = openMidi + f;
+                const pc = midi % 12;
+                const noteName = PC_NAMES[pc];
+                const isRoot = pc === rootPc;
+                const isBlue = pc === bluePc;
+                const inScale = scalePcs.has(pc);
+                const cellClass = f === 0 ? 'fb-cell fb-open-cell' : 'fb-cell';
+
+                let dotHtml = '';
+                if (inScale) {
+                    const dotClass = isRoot ? 'root' : (isBlue ? 'blue' : 'tone');
+                    dotHtml = `<button type="button" class="fb-note-dot ${dotClass}" data-midi="${midi}" title="${noteName} (Fret ${f})">${noteName}</button>`;
+                } else if (f === 0) {
+                    dotHtml = `<span class="fb-open-label">${labelsTopDown[sIdx]}</span>`;
+                }
+
+                html += `<td class="${cellClass}">${dotHtml}</td>`;
+            }
+            html += `</tr>`;
+        });
+        html += '</tbody></table>';
+        scaleFretboardMount.innerHTML = html;
+
+        scaleFretboardMount.querySelectorAll('.fb-note-dot').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const midi = parseInt(btn.dataset.midi, 10);
+                const ctx = ensureAudio();
+                if (ctx) playNote(midi, ctx.currentTime + 0.01, 1.1);
+                btn.classList.add('plucked');
+                setTimeout(() => btn.classList.remove('plucked'), 220);
+            });
+        });
+    }
+
+    if (scaleRootSelect) scaleRootSelect.addEventListener('change', renderScaleFretboard);
+    if (scaleTypeSelect) scaleTypeSelect.addEventListener('change', renderScaleFretboard);
+
+    // =========================================================
+    // 12-BAR BLUES PROGRESSION HELPER
+    // =========================================================
+    const bluesKeySelect = document.getElementById('bluesKeySelect');
+    const bluesFlavor7 = document.getElementById('bluesFlavor7');
+    const bluesFlavorMaj = document.getElementById('bluesFlavorMaj');
+    const bluesChordsRow = document.getElementById('bluesChordsRow');
+    const blues12BarGrid = document.getElementById('blues12BarGrid');
+    let bluesUse7th = true;
+
+    function render12BarBlues() {
+        if (!bluesChordsRow || !blues12BarGrid) return;
+        const keyPc = parseInt(bluesKeySelect.value, 10);
+        const chordObj = CHORDS.find(c => c.id === (bluesUse7th ? '7' : 'maj'));
+        const suffix = bluesUse7th ? '7' : '';
+
+        const degrees = [
+            { roman: `I${suffix}`,  pc: keyPc,            role: 'Home / Tonic' },
+            { roman: `IV${suffix}`, pc: (keyPc + 5) % 12, role: 'Subdominant' },
+            { roman: `V${suffix}`,  pc: (keyPc + 7) % 12, role: 'Turnaround' }
+        ];
+
+        const chordMap = {};
+        bluesChordsRow.innerHTML = '';
+
+        degrees.forEach(deg => {
+            const noteName = PC_NAMES[deg.pc];
+            const voicings = getVoicings(currentTuning.midi, deg.pc, chordObj);
+            const frets = voicings[0] || [];
+            chordMap[deg.roman] = { noteName, frets, chordName: `${noteName}${suffix}` };
+
+            const col = document.createElement('div');
+            col.className = 'col-12 col-sm-4';
+            col.innerHTML = `
+                <div class="blues-chord-card text-center p-3" role="button" tabindex="0">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge" style="background: var(--cbg-accent-gradient); color: var(--cbg-accent-ink);">${deg.roman}</span>
+                        <span class="small text-muted">${deg.role}</span>
+                    </div>
+                    <div class="fw-bold fs-5 mb-1">${noteName}${suffix}</div>
+                    ${frets.length ? renderChordSvg(frets, currentTuning.midi, { large: false }) : ''}
+                    <div class="small text-muted mt-1">Frets: ${frets.join('-')}</div>
+                </div>
+            `;
+            col.querySelector('.blues-chord-card').addEventListener('click', () => {
+                if (frets.length) playChord(frets, currentTuning.midi, false);
+            });
+            bluesChordsRow.appendChild(col);
+        });
+
+        const progression = [
+            degrees[0].roman, degrees[0].roman, degrees[0].roman, degrees[0].roman,
+            degrees[1].roman, degrees[1].roman, degrees[0].roman, degrees[0].roman,
+            degrees[2].roman, degrees[1].roman, degrees[0].roman, degrees[2].roman
+        ];
+
+        blues12BarGrid.innerHTML = '';
+        progression.forEach((rom, idx) => {
+            const info = chordMap[rom];
+            const bar = document.createElement('button');
+            bar.type = 'button';
+            bar.className = 'blues-bar-cell';
+            bar.innerHTML = `
+                <span class="blues-bar-num">Bar ${idx + 1}</span>
+                <span class="blues-bar-chord">${info.chordName}</span>
+                <span class="blues-bar-roman">${rom}</span>
+            `;
+            bar.addEventListener('click', () => {
+                if (info.frets.length) playChord(info.frets, currentTuning.midi, false);
+                bar.classList.add('active');
+                setTimeout(() => bar.classList.remove('active'), 320);
+            });
+            blues12BarGrid.appendChild(bar);
+        });
+    }
+
+    if (bluesKeySelect) bluesKeySelect.addEventListener('change', render12BarBlues);
+    if (bluesFlavor7) {
+        bluesFlavor7.addEventListener('click', () => {
+            bluesUse7th = true;
+            bluesFlavor7.className = 'btn btn-dark';
+            bluesFlavorMaj.className = 'btn btn-outline-dark';
+            render12BarBlues();
+        });
+    }
+    if (bluesFlavorMaj) {
+        bluesFlavorMaj.addEventListener('click', () => {
+            bluesUse7th = false;
+            bluesFlavorMaj.className = 'btn btn-dark';
+            bluesFlavor7.className = 'btn btn-outline-dark';
+            render12BarBlues();
+        });
     }
 
     // Chord Detail Modal
