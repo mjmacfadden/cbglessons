@@ -254,35 +254,53 @@
             return audioCtx;
         }
 
+        let toneCtx = null;
+
+        function setAudioSession(type) {
+            try {
+                if (navigator.audioSession) navigator.audioSession.type = type;
+            } catch {}
+        }
+
         function playReferenceTone(midi) {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+
+            // Route audio to loudspeaker (even if iPhone ringer switch is on Silent)
+            setAudioSession(isListening ? 'play-and-record' : 'playback');
+
+            if (!toneCtx || toneCtx.state === 'closed' || toneCtx.state === 'interrupted') {
+                toneCtx = new AC();
+            }
+            if (toneCtx.state === 'suspended') {
+                toneCtx.resume().catch(() => {});
+            }
 
             // Briefly pause mic readout so tuner doesn't react to its own speaker
             muteMicUntil = performance.now() + 1800;
 
-            const now = ctx.currentTime;
+            const ctx = toneCtx;
+            const now = ctx.currentTime + 0.01;
             const freq = midiToFreq(midi);
             const duration = 1.9;
 
-            // Layer fundamental + 2nd/3rd/4th harmonics so low CBG notes (G2/E2) project clearly on phone speakers
+            // Layer fundamental + 2nd/3rd/4th harmonics so low CBG notes (G2/D3/E2) project clearly on phone speakers
             const master = ctx.createGain();
             const filter = ctx.createBiquadFilter();
-            const comp = ctx.createDynamicsCompressor();
 
             filter.type = 'lowpass';
             filter.frequency.setValueAtTime(Math.min(freq * 10, 4200), now);
             filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.8, 650), now + duration);
 
             master.gain.setValueAtTime(0.0001, now);
-            master.gain.linearRampToValueAtTime(0.75, now + 0.015);
+            master.gain.linearRampToValueAtTime(0.7, now + 0.015);
             master.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
             const harmonics = [
-                { mult: 1, type: 'triangle', vol: 0.55 },
-                { mult: 2, type: 'triangle', vol: 0.45 },
-                { mult: 3, type: 'sine',     vol: 0.25 },
-                { mult: 4, type: 'sine',     vol: 0.12 }
+                { mult: 1, type: 'triangle', vol: 0.42 },
+                { mult: 2, type: 'triangle', vol: 0.34 },
+                { mult: 3, type: 'sine',     vol: 0.16 },
+                { mult: 4, type: 'sine',     vol: 0.08 }
             ];
 
             harmonics.forEach(h => {
@@ -298,8 +316,7 @@
             });
 
             filter.connect(master);
-            master.connect(comp);
-            comp.connect(ctx.destination);
+            master.connect(ctx.destination);
         }
 
         function populatePresets(preferredId) {
@@ -380,20 +397,61 @@
             }
         }
 
-        // Microphone start/stop (mobile Safari & Android Chrome hardened)
-        async function startMic() {
-            if (isListening) {
-                if (audioCtx && audioCtx.state === 'suspended') {
-                    try { await audioCtx.resume(); } catch {}
+        // Microphone start/stop (mobile Safari & Android Chrome PWA lifecycle hardened)
+        let micStarting = false;
+        let resumePending = false;
+
+        function hasLiveMicTrack() {
+            if (!micStream) return false;
+            const tracks = micStream.getAudioTracks();
+            return tracks.length > 0 && tracks.some(t => t.readyState === 'live' && !t.muted);
+        }
+
+        function isMicHealthy() {
+            return isListening && hasLiveMicTrack() && audioCtx && audioCtx.state === 'running';
+        }
+
+        function armTapToResume() {
+            const onTap = () => {
+                if (!isMicHealthy() && (isStandalone || (modalEl && modalEl.classList.contains('show')))) {
+                    startMic();
                 }
-                return;
+            };
+            document.addEventListener('pointerdown', onTap, { once: true });
+        }
+
+        async function startMic() {
+            if (micStarting) return;
+
+            if (isListening) {
+                if (hasLiveMicTrack() && audioCtx && audioCtx.state !== 'closed' && audioCtx.state !== 'interrupted') {
+                    if (audioCtx.state === 'suspended') {
+                        try {
+                            await audioCtx.resume();
+                            statusPill.textContent = 'Listening — Pluck a string';
+                            statusPill.className = 'tuner-status-pill listening';
+                        } catch {}
+                    }
+                    return;
+                }
+                // Stale/ended track or interrupted AudioContext after backgrounding — tear down and restart cleanly
+                stopMic();
             }
+
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 statusPill.textContent = 'Microphone requires HTTPS or localhost';
                 statusPill.className = 'tuner-status-pill error';
                 return;
             }
+
+            micStarting = true;
             try {
+                // Recreate AudioContext if iOS left it closed or interrupted
+                if (audioCtx && (audioCtx.state === 'closed' || audioCtx.state === 'interrupted')) {
+                    try { await audioCtx.close(); } catch {}
+                    audioCtx = null;
+                }
+
                 // Create/resume AudioContext synchronously inside user gesture if possible
                 const ctx = ensureAudioCtx();
                 if (ctx && ctx.state === 'suspended') {
@@ -412,6 +470,19 @@
                 } catch (constraintErr) {
                     micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 }
+
+                // Watch for OS killing the mic track (app switch, lock screen, phone call, Siri)
+                micStream.getAudioTracks().forEach(track => {
+                    track.addEventListener('ended', () => {
+                        if (isListening) {
+                            resumePending = true;
+                            stopMic();
+                            statusPill.textContent = 'Mic paused — Tap to resume';
+                            statusPill.className = 'tuner-status-pill flat';
+                            armTapToResume();
+                        }
+                    });
+                });
 
                 // Re-resume AudioContext after permission prompt resolves (critical for iOS Safari)
                 if (ctx && ctx.state === 'suspended') {
@@ -432,10 +503,12 @@
 
                 timeData = new Float32Array(analyser.fftSize);
                 isListening = true;
+                resumePending = false;
 
-                if (ctx.state === 'suspended') {
-                    statusPill.textContent = 'Tap here to activate audio';
+                if (ctx.state !== 'running') {
+                    statusPill.textContent = 'Tap anywhere to resume tuner';
                     statusPill.className = 'tuner-status-pill flat';
+                    armTapToResume();
                 } else {
                     statusPill.textContent = 'Listening — Pluck a string';
                     statusPill.className = 'tuner-status-pill listening';
@@ -443,8 +516,11 @@
 
                 tick();
             } catch (err) {
-                statusPill.textContent = 'Tap here to allow microphone';
+                statusPill.textContent = 'Tap here to enable microphone';
                 statusPill.className = 'tuner-status-pill error';
+                armTapToResume();
+            } finally {
+                micStarting = false;
             }
         }
 
@@ -481,9 +557,18 @@
             const now = performance.now();
             if (now < muteMicUntil) return;
 
-            if (audioCtx && audioCtx.state === 'suspended') {
-                statusPill.textContent = 'Tap here to activate audio';
+            if (audioCtx && audioCtx.state !== 'running') {
+                statusPill.textContent = 'Tap anywhere to resume tuner';
                 statusPill.className = 'tuner-status-pill flat';
+                return;
+            }
+
+            if (!hasLiveMicTrack()) {
+                resumePending = true;
+                stopMic();
+                statusPill.textContent = 'Mic paused — Tap to resume';
+                statusPill.className = 'tuner-status-pill flat';
+                armTapToResume();
                 return;
             }
 
@@ -633,14 +718,34 @@
         const initTuning = params.get('tuning') || (initStrings === 4 ? 'GDGB' : 'GDG');
         setStringCount(initStrings, initTuning);
 
-        // Auto-start microphone in standalone mode (and resume on first tap if browser suspends AudioContext)
+        // Auto-start & resume microphone across mobile PWA background/foreground transitions
+        function handleResume() {
+            const shouldBeActive = isStandalone || (modalEl && modalEl.classList.contains('show'));
+            if (!shouldBeActive || document.hidden) return;
+            if (!isMicHealthy() || resumePending) {
+                startMic();
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                // Keep the existing mic stream alive across quick app switches (avoids extra iOS prompts);
+                // only re-acquire getUserMedia if the OS actually ended the track.
+                setTimeout(handleResume, 180);
+            }
+        });
+
+        window.addEventListener('pageshow', () => {
+            setTimeout(handleResume, 180);
+        });
+
+        window.addEventListener('focus', () => {
+            setTimeout(handleResume, 180);
+        });
+
         if (isStandalone) {
             startMic();
-            const unlockOnce = () => {
-                if (!isListening) startMic();
-                else if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-            };
-            document.addEventListener('pointerdown', unlockOnce, { once: true });
+            armTapToResume();
         }
     }
 

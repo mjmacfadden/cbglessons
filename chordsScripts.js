@@ -309,12 +309,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Web Audio API plucked-string chord synthesizer
     function ensureAudio() {
-        if (!audioCtx) {
+        try {
+            if (navigator.audioSession) navigator.audioSession.type = 'playback';
+        } catch {}
+        if (!audioCtx || audioCtx.state === 'closed' || audioCtx.state === 'interrupted') {
             const AudioContextClass = window.AudioContext || window.webkitAudioContext;
             if (AudioContextClass) audioCtx = new AudioContextClass();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
+            audioCtx.resume().catch(() => {});
         }
         return audioCtx;
     }
@@ -327,20 +330,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
-        const comp = ctx.createDynamicsCompressor();
 
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(Math.min(freq * 9, 4400), startTime);
         filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.5, 550), startTime + duration);
 
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.45, startTime + 0.012);
+        gain.gain.linearRampToValueAtTime(0.32, startTime + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
 
         const harmonics = [
-            { mult: 1, type: 'triangle', vol: 0.55 },
-            { mult: 2, type: 'triangle', vol: 0.42 },
-            { mult: 3, type: 'sine',     vol: 0.22 }
+            { mult: 1, type: 'triangle', vol: 0.48 },
+            { mult: 2, type: 'triangle', vol: 0.34 },
+            { mult: 3, type: 'sine',     vol: 0.18 }
         ];
 
         harmonics.forEach(h => {
@@ -356,8 +358,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         filter.connect(gain);
-        gain.connect(comp);
-        comp.connect(ctx.destination);
+        gain.connect(ctx.destination);
     }
 
     function playChord(frets, midiTuning, arpeggio = false) {

@@ -83,12 +83,15 @@
         let tapTimes = [];
 
         function ensureAudio() {
-            if (!audioCtx) {
+            try {
+                if (navigator.audioSession) navigator.audioSession.type = 'playback';
+            } catch {}
+            if (!audioCtx || audioCtx.state === 'closed' || audioCtx.state === 'interrupted') {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (AC) audioCtx = new AC();
             }
             if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
+                audioCtx.resume().catch(() => {});
             }
             return audioCtx;
         }
