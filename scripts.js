@@ -15,12 +15,14 @@ document.addEventListener('DOMContentLoaded', function() {
         { tag: '#chickenbonejohn',     label: 'Chickenbone John' },
         { tag: '#thatbeardedguitarguy',label: 'That Bearded Guitar Guy' },
         { tag: '#southernfireguitars', label: 'Southern Fire Guitars' },
-        { tag: '#cbgitty',             label: 'C.B. Gitty' }
+        { tag: '#cbgitty',             label: 'C.B. Gitty' },
+        { tag: '#ukeofcarl',           label: 'UkeofCarl' }
     ];
 
     const songList = document.getElementById('songList');
     const videoContainer = document.getElementById('videoContainer');
     const songInfo = document.getElementById('songInfo');
+    const cbgTabContainer = document.getElementById('cbgTabContainer');
     const searchInput = document.getElementById('searchInput');
     const instructorSelect = document.getElementById('instructorSelect');
     const songCountBadge = document.getElementById('songCountBadge');
@@ -68,13 +70,16 @@ document.addEventListener('DOMContentLoaded', function() {
             if (activeInstructor && !song.tags.toLowerCase().includes(activeInstructor)) {
                 return false;
             }
+            if (activeTag === 'hasTab' && !song.tabSlug) {
+                return false;
+            }
             if (activeTag === 'favorited' && !favoritedSongs.includes(song.id)) {
                 return false;
             }
             if (activeTag === 'learned' && !learnedSongs.includes(song.id)) {
                 return false;
             }
-            if (activeTag && activeTag !== 'favorited' && activeTag !== 'learned') {
+            if (activeTag && activeTag !== 'favorited' && activeTag !== 'learned' && activeTag !== 'hasTab') {
                 if (!song.tags.toLowerCase().includes(activeTag.toLowerCase())) {
                     return false;
                 }
@@ -124,7 +129,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const titleWrap = document.createElement('div');
             titleWrap.className = 'song-item-title';
-            titleWrap.innerHTML = `<strong>${escapeHtml(song.title)}</strong> <span class="song-item-artist">— ${escapeHtml(song.artist)}</span>`;
+            const tabBadge = song.tabSlug ? ' <span class="badge cbg-tab-list-badge">TAB</span>' : '';
+            titleWrap.innerHTML = `<strong>${escapeHtml(song.title)}</strong>${tabBadge} <span class="song-item-artist">— ${escapeHtml(song.artist)}</span>`;
 
             const actionsWrap = document.createElement('div');
             actionsWrap.className = 'song-item-actions d-flex align-items-center gap-2 flex-shrink-0';
@@ -217,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const embedUrl = `https://www.youtube.com/embed/${videoId}`;
 
         videoContainer.innerHTML = `
-            <iframe class="embed-responsive-item" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>
+            <iframe class="embed-responsive-item" src="${embedUrl}" title="${escapeHtml(song.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         `;
 
         const ugUrl = buildUltimateGuitarUrl(song);
@@ -245,6 +251,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <p class="song-info-desc mb-2">${escapeHtml(song.description)}</p>
             <div class="song-info-tags">${escapeHtml(song.tags)}</div>
         `;
+
+        // Dynamically load interactive CBG tab sheet if available for this song
+        if (window.CBGTabViewer && cbgTabContainer) {
+            window.CBGTabViewer.load(song, cbgTabContainer);
+        }
 
         const urlParams = new URLSearchParams(window.location.search);
         urlParams.set('id', song.id);

@@ -322,7 +322,24 @@ document.addEventListener('DOMContentLoaded', function() {
         return audioCtx;
     }
 
-    function playNote(midi, startTime, duration = 1.6) {
+    let activeNodes = [];
+
+    function stopActiveAudio() {
+        const ctx = audioCtx;
+        const now = ctx ? ctx.currentTime : 0;
+        activeNodes.forEach(({ osc, gain }) => {
+            try {
+                if (gain && ctx) {
+                    gain.gain.cancelScheduledValues(now);
+                    gain.gain.setTargetAtTime(0.0001, now, 0.015);
+                }
+                if (osc) osc.stop(now + 0.04);
+            } catch {}
+        });
+        activeNodes = [];
+    }
+
+    function playNote(midi, startTime, duration = 1.6, sustain = false) {
         const ctx = ensureAudio();
         if (!ctx) return;
 
@@ -336,8 +353,15 @@ document.addEventListener('DOMContentLoaded', function() {
         filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 2.5, 550), startTime + duration);
 
         gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(0.32, startTime + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        if (sustain) {
+            // Hold a warm full ring across the note, then fade cleanly right before the next note
+            gain.gain.linearRampToValueAtTime(0.38, startTime + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.16, startTime + Math.max(0.1, duration - 0.09));
+            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        } else {
+            gain.gain.linearRampToValueAtTime(0.32, startTime + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+        }
 
         const harmonics = [
             { mult: 1, type: 'triangle', vol: 0.48 },
@@ -355,6 +379,7 @@ document.addEventListener('DOMContentLoaded', function() {
             g.connect(filter);
             osc.start(startTime);
             osc.stop(startTime + duration + 0.05);
+            activeNodes.push({ osc, gain });
         });
 
         filter.connect(gain);
@@ -364,11 +389,23 @@ document.addEventListener('DOMContentLoaded', function() {
     function playChord(frets, midiTuning, arpeggio = false) {
         const ctx = ensureAudio();
         if (!ctx) return;
+        stopActiveAudio();
         const now = ctx.currentTime + 0.02;
-        const step = arpeggio ? 0.24 : 0.045;
-        frets.forEach((f, idx) => {
-            playNote(midiTuning[idx] + f, now + idx * step, arpeggio ? 1.3 : 1.7);
-        });
+        if (arpeggio) {
+            // One sustained tone at a time with virtually no dead silence between notes; last note rings extra long
+            const step = 0.85;
+            frets.forEach((f, idx) => {
+                const isLast = idx === frets.length - 1;
+                const duration = isLast ? 1.8 : 0.84;
+                playNote(midiTuning[idx] + f, now + idx * step, duration, true);
+            });
+        } else {
+            const step = 0.045;
+            const duration = 1.8;
+            frets.forEach((f, idx) => {
+                playNote(midiTuning[idx] + f, now + idx * step, duration, false);
+            });
+        }
     }
 
     // Diatonic key highlight check (Major scale: I maj, ii min, iii min, IV maj, V maj/7, vi min, vii dim)
@@ -486,29 +523,80 @@ document.addEventListener('DOMContentLoaded', function() {
                 td.className = 'chord-cell';
                 if (isDiatonic) td.classList.add('diatonic-highlight');
 
-                // Mobile card
-                const card = document.createElement('button');
-                card.type = 'button';
+                // Mobile card (div so nested chevron buttons are valid HTML)
+                const card = document.createElement('div');
+                card.setAttribute('role', 'button');
+                card.tabIndex = 0;
                 card.className = `chord-mobile-card${isDiatonic ? ' diatonic-highlight' : ''}`;
 
                 if (voicings.length > 0) {
-                    const primary = voicings[0];
-                    const svgHtml = renderChordSvg(primary, currentTuning.midi, { large: false });
-                    td.innerHTML = svgHtml;
-                    td.title = `${note.name} ${chord.suffix} (${primary.join('-')}) — Click to play & inspect`;
-                    td.addEventListener('click', () => {
-                        playChord(primary, currentTuning.midi, false);
-                        openChordDetail(note, chord, voicings);
-                    });
+                    let vIdx = 0;
+                    const hasMultiple = voicings.length > 1;
 
-                    card.innerHTML = `
-                        <div class="chord-mobile-card-title">${note.label} ${chord.label}</div>
-                        ${svgHtml}
-                    `;
-                    card.addEventListener('click', () => {
-                        playChord(primary, currentTuning.midi, false);
-                        openChordDetail(note, chord, voicings);
-                    });
+                    const deskSvgWrap = document.createElement('div');
+                    deskSvgWrap.className = 'chord-cell-svg-wrap';
+                    td.appendChild(deskSvgWrap);
+
+                    const mobileTitle = document.createElement('div');
+                    mobileTitle.className = 'chord-mobile-card-title';
+                    mobileTitle.textContent = `${note.label} ${chord.label}`;
+                    const mobileSvgWrap = document.createElement('div');
+                    mobileSvgWrap.className = 'chord-cell-svg-wrap';
+                    card.appendChild(mobileTitle);
+                    card.appendChild(mobileSvgWrap);
+
+                    const deskBadge = document.createElement('span');
+                    deskBadge.className = 'chord-voicing-badge no-print';
+                    const mobileBadge = document.createElement('span');
+                    mobileBadge.className = 'chord-voicing-badge no-print';
+
+                    const updateCellVoicing = () => {
+                        const frets = voicings[vIdx];
+                        const svgHtml = renderChordSvg(frets, currentTuning.midi, { large: false });
+                        deskSvgWrap.innerHTML = svgHtml;
+                        mobileSvgWrap.innerHTML = svgHtml;
+                        td.title = `${note.name} ${chord.suffix} (${frets.join('-')}) — Voicing ${vIdx + 1}/${voicings.length}`;
+                        if (hasMultiple) {
+                            const txt = `${vIdx + 1}/${voicings.length}`;
+                            deskBadge.textContent = txt;
+                            mobileBadge.textContent = txt;
+                            deskBadge.classList.toggle('is-alt', vIdx > 0);
+                            mobileBadge.classList.toggle('is-alt', vIdx > 0);
+                        }
+                    };
+
+                    if (hasMultiple) {
+                        const makeNav = (dir) => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = `chord-voicing-nav ${dir < 0 ? 'prev' : 'next'} no-print`;
+                            btn.setAttribute('aria-label', dir < 0 ? 'Previous voicing' : 'Next voicing');
+                            btn.innerHTML = `<i class="bi bi-chevron-${dir < 0 ? 'left' : 'right'}"></i>`;
+                            btn.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                vIdx = (vIdx + dir + voicings.length) % voicings.length;
+                                updateCellVoicing();
+                                playChord(voicings[vIdx], currentTuning.midi, false);
+                            });
+                            return btn;
+                        };
+                        td.appendChild(makeNav(-1));
+                        td.appendChild(makeNav(1));
+                        td.appendChild(deskBadge);
+
+                        card.appendChild(makeNav(-1));
+                        card.appendChild(makeNav(1));
+                        card.appendChild(mobileBadge);
+                    }
+
+                    updateCellVoicing();
+
+                    const openCurrent = () => {
+                        playChord(voicings[vIdx], currentTuning.midi, false);
+                        openChordDetail(note, chord, voicings, vIdx);
+                    };
+                    td.addEventListener('click', openCurrent);
+                    card.addEventListener('click', openCurrent);
                 } else {
                     td.innerHTML = '<span class="text-muted small">—</span>';
                     card.innerHTML = `<div class="chord-mobile-card-title">${note.label} ${chord.label}</div><span class="text-muted small">—</span>`;
@@ -706,8 +794,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Chord Detail Modal
-    function openChordDetail(note, chord, voicings) {
-        activeDetail = { note, chord, voicings, voicingIdx: 0 };
+    function openChordDetail(note, chord, voicings, initialIdx = 0) {
+        activeDetail = { note, chord, voicings, voicingIdx: initialIdx };
         renderChordDetail();
         detailModal.show();
     }

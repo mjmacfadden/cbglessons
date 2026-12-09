@@ -383,7 +383,7 @@ function playVideo(video) {
 
     const videoPlayer = document.getElementById("videoPlayer");
     videoPlayer.innerHTML = `
-        <iframe width="560" height="315" src="${embedUrl}" frameborder="0" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="${embedUrl}" title="${video.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     `;
 }
 

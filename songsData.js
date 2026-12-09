@@ -1,6 +1,17 @@
 // Cigar Box Guitar Song Tutorials Library
 window.CBG_SONGS = [
     {
+        "title": "Mad World",
+        "artist": "Gary Jules",
+        "youtubeLink": "https://www.youtube.com/watch?v=lDyFYVczaCM",
+        "description": "Mad World by Gary Jules arranged for 3-string cigar box guitar in Open G (G-D-G) with full on-screen tablature.",
+        "tags": "#UkeofCarl, #AlternativeRock, #Pop, #3String, #CBG, #GDG",
+        "id": 335,
+        "favorite": false,
+        "tabSlug": "mad-world",
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/gary-jules/mad-world-chords-97039"
+    },
+    {
         "title": "Blister in the Sun",
         "artist": "Violent Femmes",
         "youtubeLink": "https://www.youtube.com/watch?v=uCfTtHZ0Yd4",
@@ -18,7 +29,8 @@ window.CBG_SONGS = [
         "tags": "#CBGitty, #Folk, #3String, #CBG, #GDG",
         "id": 333,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977",
+        "tabSlug": "hallelujah"
     },
     {
         "title": "Smoke on the Water (Riff)",
@@ -28,7 +40,8 @@ window.CBG_SONGS = [
         "tags": "#CBGitty, #ClassicRock, #Rock, #3String, #CBG, #GDG, #Beginner",
         "id": 332,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/deep-purple/smoke-on-the-water-chords-1088508"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/deep-purple/smoke-on-the-water-chords-1088508",
+        "tabSlug": "smoke-on-the-water"
     },
     {
         "title": "Suzanne Beware of the Devil",
@@ -86,7 +99,8 @@ window.CBG_SONGS = [
         "tags": "#ChickenboneJohn, #ClassicRock, #Rock, #3String, #CBG, #GDG",
         "id": 326,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/sharp-dressed-man-chords-1245754"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/sharp-dressed-man-chords-1245754",
+        "tabSlug": "sharp-dressed-man"
     },
     {
         "title": "Pride and Joy",
@@ -116,7 +130,8 @@ window.CBG_SONGS = [
         "tags": "#ChickenboneJohn, #ClassicRock, #Blues, #Rock, #3String, #CBG",
         "id": 323,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/la-grange-chords-2307723"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/la-grange-chords-2307723",
+        "tabSlug": "la-grange"
     },
     {
         "title": "In the Pines",
@@ -136,7 +151,8 @@ window.CBG_SONGS = [
         "tags": "#ChickenboneJohn, #Blues, #3String, #CBG",
         "id": 321,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/mississippi-fred-mcdowell/you-gotta-move-tabs-754122"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/mississippi-fred-mcdowell/you-gotta-move-tabs-754122",
+        "tabSlug": "you-gotta-move"
     },
     {
         "title": "Bad to the Bone",
@@ -146,7 +162,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #ClassicRock, #Blues, #Rock, #CBG",
         "id": 320,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/george-thorogood-the-destroyers/bad-to-the-bone-chords-3856613"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/george-thorogood-the-destroyers/bad-to-the-bone-chords-3856613",
+        "tabSlug": "bad-to-the-bone"
     },
     {
         "title": "Poor But Satisfied",
@@ -222,7 +239,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #ClassicRock, #Rock, #3String, #CBG",
         "id": 312,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/acdc/you-shook-me-all-night-long-chords-621851"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/acdc/you-shook-me-all-night-long-chords-621851",
+        "tabSlug": "you-shook-me-all-night-long"
     },
     {
         "title": "Jack & Diane",
@@ -271,7 +289,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Rock, #Pop, #Slide, #3String, #CBG",
         "id": 307,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/prince/purple-rain-chords-413679"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/prince/purple-rain-chords-413679",
+        "tabSlug": "purple-rain"
     },
     {
         "title": "Strung Out, Drunk and Busted",
@@ -300,7 +319,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #3String, #CBG",
         "id": 304,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/poor-black-mattie-tabs-1197493"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/poor-black-mattie-tabs-1197493",
+        "tabSlug": "poor-black-mattie"
     },
     {
         "title": "Nine Days in Jail",
@@ -329,7 +349,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #CBG",
         "id": 301,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942",
+        "tabSlug": "rollin-and-tumblin"
     },
     {
         "title": "Midnight Rambler",
@@ -378,7 +399,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Country, #3String, #CBG",
         "id": 296,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/im-so-lonesome-i-could-cry-chords-1117274"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/im-so-lonesome-i-could-cry-chords-1117274",
+        "tabSlug": "im-so-lonesome-i-could-cry"
     },
     {
         "title": "Back Door Man",
@@ -398,7 +420,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #ClassicRock, #Rock, #3String, #CBG",
         "id": 294,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390",
+        "tabSlug": "honky-tonk-women"
     },
     {
         "title": "Smokestack Lightnin'",
@@ -408,7 +431,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #3String, #CBG",
         "id": 293,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/smokestack-lightning-chords-1053000"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/smokestack-lightning-chords-1053000",
+        "tabSlug": "smokestack-lightnin"
     },
     {
         "title": "Jesus Is Coming Soon",
@@ -466,7 +490,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #ClassicRock, #Blues, #Rock, #3String, #CBG",
         "id": 287,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000",
+        "tabSlug": "when-the-levee-breaks"
     },
     {
         "title": "Born Under a Bad Sign",
@@ -505,7 +530,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #3String, #CBG",
         "id": 283,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232",
+        "tabSlug": "little-red-rooster"
     },
     {
         "title": "Shake 'Em on Down",
@@ -515,7 +541,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #3String, #CBG",
         "id": 282,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046",
+        "tabSlug": "shake-em-on-down"
     },
     {
         "title": "The Star-Spangled Banner",
@@ -525,7 +552,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Traditional, #Patriotic, #3String, #CBG",
         "id": 281,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/the-star-spangled-banner-chords-1041769"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/the-star-spangled-banner-chords-1041769",
+        "tabSlug": "the-star-spangled-banner"
     },
     {
         "title": "Thunderstruck",
@@ -545,7 +573,8 @@ window.CBG_SONGS = [
         "tags": "#ShaneSpeal, #Blues, #CBG",
         "id": 279,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942",
+        "tabSlug": "rollin-and-tumblin"
     },
     {
         "title": "Dog House Boogie",
@@ -644,7 +673,8 @@ window.CBG_SONGS = [
         "tags": "#ThatBeardedGuitarGuy, #ClassicRock, #Rock, #4String, #CBG, #Beginner",
         "id": 269,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892",
+        "tabSlug": "bad-moon-rising"
     },
     {
         "title": "Take Me Home, Country Roads (4-String)",
@@ -654,7 +684,8 @@ window.CBG_SONGS = [
         "tags": "#ThatBeardedGuitarGuy, #Country, #Folk, #Slide, #4String, #CBG, #Beginner",
         "id": 268,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606",
+        "tabSlug": "take-me-home-country-roads"
     },
     {
         "title": "Greensleeves",
@@ -664,7 +695,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Traditional, #Celtic, #4String, #CBG, #GDGB",
         "id": 267,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/greensleeves-chords-173713"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/greensleeves-chords-173713",
+        "tabSlug": "greensleeves"
     },
     {
         "title": "Rock and Roll, Hoochie Koo",
@@ -694,7 +726,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #ClassicRock, #Folk, #Rock, #3String, #CBG",
         "id": 264,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-beatles/blackbird-chords-718548"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-beatles/blackbird-chords-718548",
+        "tabSlug": "blackbird"
     },
     {
         "title": "Hewlett",
@@ -763,7 +796,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #SurfRock, #Rock, #3String, #CBG, #GDG",
         "id": 257,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-chantays/pipeline-tabs-780647"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-chantays/pipeline-tabs-780647",
+        "tabSlug": "pipeline"
     },
     {
         "title": "Basin Street Blues",
@@ -803,7 +837,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Celtic, #Traditional, #4String, #CBG, #GDGB",
         "id": 253,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-television/outlander-the-skye-boat-song-chords-1732364"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-television/outlander-the-skye-boat-song-chords-1732364",
+        "tabSlug": "skye-boat-song"
     },
     {
         "title": "Kesh Jig",
@@ -843,7 +878,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Gospel, #Traditional, #4String, #CBG",
         "id": 249,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298",
+        "tabSlug": "amazing-grace"
     },
     {
         "title": "Saint Louis Blues",
@@ -873,7 +909,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #ClassicRock, #Rock, #4String, #CBG, #GDGB",
         "id": 246,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/pink-floyd/wish-you-were-here-chords-44555"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/pink-floyd/wish-you-were-here-chords-44555",
+        "tabSlug": "wish-you-were-here"
     },
     {
         "title": "Stand by Me",
@@ -893,7 +930,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Blues, #3String, #CBG",
         "id": 244,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479",
+        "tabSlug": "hoochie-coochie-man"
     },
     {
         "title": "After the Battle of Aughrim",
@@ -923,7 +961,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Celtic, #Folk, #4String, #CBG",
         "id": 241,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-dubliners/whiskey-in-the-jar-chords-764863"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-dubliners/whiskey-in-the-jar-chords-764863",
+        "tabSlug": "whiskey-in-the-jar"
     },
     {
         "title": "The Long Black Veil",
@@ -953,7 +992,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #ClassicRock, #Rock, #4String, #CBG, #GDGB",
         "id": 238,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/purple-haze-tabs-11715"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/purple-haze-tabs-11715",
+        "tabSlug": "purple-haze"
     },
     {
         "title": "Midnight",
@@ -972,7 +1012,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Celtic, #Traditional, #3String, #CBG",
         "id": 236,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/danny-boy-chords-1170325"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/danny-boy-chords-1170325",
+        "tabSlug": "danny-boy"
     },
     {
         "title": "Walk, Don't Run",
@@ -992,7 +1033,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Blues, #Gospel, #Traditional, #3String, #CBG, #GDG",
         "id": 234,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/louis-armstrong/nobody-knows-the-trouble-ive-seen-chords-3967090"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/louis-armstrong/nobody-knows-the-trouble-ive-seen-chords-3967090",
+        "tabSlug": "nobody-knows-the-trouble-ive-seen"
     },
     {
         "title": "Hallelujah",
@@ -1002,7 +1044,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Folk, #3String, #CBG, #GDG",
         "id": 233,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977",
+        "tabSlug": "hallelujah"
     },
     {
         "title": "Sunshine of Your Love",
@@ -1012,7 +1055,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #ClassicRock, #Rock, #3String, #CBG, #GDG",
         "id": 232,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-1053562"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-1053562",
+        "tabSlug": "sunshine-of-your-love"
     },
     {
         "title": "Hide Away",
@@ -1042,7 +1086,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Country, #3String, #CBG",
         "id": 229,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/i-walk-the-line-chords-278859"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/i-walk-the-line-chords-278859",
+        "tabSlug": "i-walk-the-line"
     },
     {
         "title": "Wicked Game",
@@ -1092,7 +1137,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Blues, #Folk, #Traditional, #CBG",
         "id": 224,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-carter-family/worried-man-blues-chords-1962223"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-carter-family/worried-man-blues-chords-1962223",
+        "tabSlug": "worried-man-blues"
     },
     {
         "title": "The Thrill Is Gone",
@@ -1102,7 +1148,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Blues, #3String, #CBG, #GDG",
         "id": 223,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/b-b-king/the-thrill-is-gone-chords-712526"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/b-b-king/the-thrill-is-gone-chords-712526",
+        "tabSlug": "the-thrill-is-gone"
     },
     {
         "title": "The Water Is Wide",
@@ -1112,7 +1159,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Folk, #Traditional, #3String, #4String, #CBG",
         "id": 222,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/james-taylor/the-water-is-wide-chords-1115382"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/james-taylor/the-water-is-wide-chords-1115382",
+        "tabSlug": "the-water-is-wide"
     },
     {
         "title": "Cross Road Blues",
@@ -1122,7 +1170,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Blues, #ClassicRock, #Rock, #3String, #CBG, #GDG",
         "id": 221,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/crossroads-chords-64024"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/crossroads-chords-64024",
+        "tabSlug": "cross-road-blues"
     },
     {
         "title": "Back in Black",
@@ -1142,7 +1191,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #Country, #3String, #CBG",
         "id": 219,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042",
+        "tabSlug": "tennessee-whiskey"
     },
     {
         "title": "House of the Rising Sun",
@@ -1152,7 +1202,8 @@ window.CBG_SONGS = [
         "tags": "#BrentRobitaille, #ClassicRock, #Folk, #Slide, #Rock, #3String, #4String, #CBG",
         "id": 218,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688",
+        "tabSlug": "house-of-the-rising-sun"
     },
     {
         "title": "Swing Low, Sweet Chariot",
@@ -1162,7 +1213,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Gospel, #Traditional, #3String, #CBG",
         "id": 217,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/swing-low-sweet-chariot-chords-636559"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/swing-low-sweet-chariot-chords-636559",
+        "tabSlug": "swing-low-sweet-chariot"
     },
     {
         "title": "Friend of the Devil (Main Riff)",
@@ -1182,7 +1234,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Holiday, #Traditional, #3String, #CBG, #Beginner",
         "id": 215,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-771119"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-771119",
+        "tabSlug": "auld-lang-syne"
     },
     {
         "title": "Little Bitty",
@@ -1193,16 +1246,6 @@ window.CBG_SONGS = [
         "id": 214,
         "favorite": false,
         "tabLink": "https://tabs.ultimate-guitar.com/tab/alan-jackson/little-bitty-chords-1156679"
-    },
-    {
-        "title": "Buy Me a Boat",
-        "artist": "Chris Janson",
-        "youtubeLink": "https://www.youtube.com/watch?v=LO727lf90I8",
-        "description": "1-finger 3-string cigar box guitar lesson for Chris Janson's Buy Me a Boat.",
-        "tags": "#GlennWatt, #Country, #3String, #CBG, #Beginner",
-        "id": 213,
-        "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-janson/buy-me-a-boat-chords-1727518"
     },
     {
         "title": "Body Like a Back Road",
@@ -1262,7 +1305,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Christmas, #Holiday, #3String, #CBG, #Beginner",
         "id": 207,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/jingle-bells-chords-273336"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/jingle-bells-chords-273336",
+        "tabSlug": "jingle-bells"
     },
     {
         "title": "Your Cheatin' Heart (1-Finger)",
@@ -1272,7 +1316,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Country, #3String, #CBG, #Beginner",
         "id": 206,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/your-cheatin-heart-chords-758227"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/your-cheatin-heart-chords-758227",
+        "tabSlug": "your-cheatin-heart"
     },
     {
         "title": "You'll Never Leave Harlan Alive",
@@ -1292,7 +1337,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Gospel, #Traditional, #3String, #CBG",
         "id": 204,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/albert-e-brumley/ill-fly-away-chords-815083"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/albert-e-brumley/ill-fly-away-chords-815083",
+        "tabSlug": "ill-fly-away"
     },
     {
         "title": "Teach Your Children",
@@ -1322,7 +1368,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #ClassicRock, #Folk, #Rock, #3String, #CBG",
         "id": 201,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-beatles/blackbird-chords-718548"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-beatles/blackbird-chords-718548",
+        "tabSlug": "blackbird"
     },
     {
         "title": "Your Cheatin' Heart",
@@ -1332,7 +1379,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Country, #3String, #CBG",
         "id": 200,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/your-cheatin-heart-chords-758227"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/your-cheatin-heart-chords-758227",
+        "tabSlug": "your-cheatin-heart"
     },
     {
         "title": "Down to the River to Pray",
@@ -1342,7 +1390,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Gospel, #Folk, #Traditional, #3String, #CBG",
         "id": 199,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/alison-krauss/down-to-the-river-to-pray-chords-2531577"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/alison-krauss/down-to-the-river-to-pray-chords-2531577",
+        "tabSlug": "down-to-the-river-to-pray"
     },
     {
         "title": "Amazing Grace",
@@ -1352,7 +1401,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Gospel, #Traditional, #3String, #CBG, #Beginner",
         "id": 198,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298",
+        "tabSlug": "amazing-grace"
     },
     {
         "title": "I'm So Lonesome I Could Cry",
@@ -1362,7 +1412,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Country, #3String, #CBG",
         "id": 197,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/im-so-lonesome-i-could-cry-chords-1117274"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/hank-williams/im-so-lonesome-i-could-cry-chords-1117274",
+        "tabSlug": "im-so-lonesome-i-could-cry"
     },
     {
         "title": "Yesterday",
@@ -1402,7 +1453,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #Country, #Folk, #3String, #CBG, #Beginner",
         "id": 193,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606",
+        "tabSlug": "take-me-home-country-roads"
     },
     {
         "title": "Wagon Wheel",
@@ -1422,7 +1474,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #ClassicRock, #Folk, #Rock, #3String, #CBG",
         "id": 191,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688",
+        "tabSlug": "house-of-the-rising-sun"
     },
     {
         "title": "Bad Moon Rising",
@@ -1432,7 +1485,8 @@ window.CBG_SONGS = [
         "tags": "#GlennWatt, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 190,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892",
+        "tabSlug": "bad-moon-rising"
     },
     {
         "title": "Porch Song",
@@ -1518,7 +1572,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #ClassicRock, #Rock, #3String, #CBG, #EBE",
         "id": 181,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/bob-dylan/all-along-the-watchtower-chords-152504"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/bob-dylan/all-along-the-watchtower-chords-152504",
+        "tabSlug": "all-along-the-watchtower"
     },
     {
         "title": "Dirty Deeds Done Dirt Cheap",
@@ -1568,7 +1623,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Holiday, #Traditional, #3String, #CBG",
         "id": 176,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-771119"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/auld-lang-syne-chords-771119",
+        "tabSlug": "auld-lang-syne"
     },
     {
         "title": "Stray Cat Strut",
@@ -1578,7 +1634,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Rockabilly, #Rock, #3String, #CBG, #GDG",
         "id": 175,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091",
+        "tabSlug": "stray-cat-strut"
     },
     {
         "title": "Higher Ground",
@@ -1598,7 +1655,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Blues, #ClassicRock, #Rock, #3String, #3StringThursday, #CBG",
         "id": 173,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/jesus-just-left-chicago-chords-908273"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/jesus-just-left-chicago-chords-908273",
+        "tabSlug": "jesus-just-left-chicago"
     },
     {
         "title": "Cross Road Blues",
@@ -1608,7 +1666,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Blues, #3String, #CBG, #EBE",
         "id": 172,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/crossroad-blues-chords-2959199"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/crossroad-blues-chords-2959199",
+        "tabSlug": "cross-road-blues"
     },
     {
         "title": "Hoochie Coochie Man",
@@ -1618,7 +1677,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Blues, #3String, #3StringThursday, #CBG",
         "id": 171,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479",
+        "tabSlug": "hoochie-coochie-man"
     },
     {
         "title": "Chicken Coop Blues",
@@ -1648,7 +1708,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Christmas, #Holiday, #3String, #CBG",
         "id": 168,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/hark-the-herald-angels-sing-chords-1116782"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/hark-the-herald-angels-sing-chords-1116782",
+        "tabSlug": "hark-the-herald-angels-sing"
     },
     {
         "title": "Swing Low, Sweet Chariot",
@@ -1658,7 +1719,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Gospel, #Traditional, #3String, #CBG",
         "id": 167,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/swing-low-sweet-chariot-chords-636559"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/swing-low-sweet-chariot-chords-636559",
+        "tabSlug": "swing-low-sweet-chariot"
     },
     {
         "title": "Für Elise",
@@ -1687,7 +1749,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Gospel, #Traditional, #3String, #CBG",
         "id": 164,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/this-little-light-of-mine-chords-1520700"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/this-little-light-of-mine-chords-1520700",
+        "tabSlug": "this-little-light-of-mine"
     },
     {
         "title": "The First Noel",
@@ -1697,7 +1760,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Christmas, #Holiday, #3String, #CBG",
         "id": 163,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/the-first-noel-chords-1446961"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/the-first-noel-chords-1446961",
+        "tabSlug": "the-first-noel"
     },
     {
         "title": "Christmas Time Is Here",
@@ -1737,7 +1801,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Gospel, #Traditional, #3String, #CBG",
         "id": 159,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/albert-e-brumley/ill-fly-away-chords-815083"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/albert-e-brumley/ill-fly-away-chords-815083",
+        "tabSlug": "ill-fly-away"
     },
     {
         "title": "I Been Redeemed",
@@ -1787,7 +1852,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #SouthernRock, #Rock, #3String, #CBG",
         "id": 154,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/call-me-the-breeze-chords-851290"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/call-me-the-breeze-chords-851290",
+        "tabSlug": "call-me-the-breeze"
     },
     {
         "title": "Autumn Leaves",
@@ -1827,7 +1893,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Christmas, #Holiday, #3String, #CBG",
         "id": 150,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/jingle-bells-chords-273336"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/jingle-bells-chords-273336",
+        "tabSlug": "jingle-bells"
     },
     {
         "title": "Mammas Don't Let Your Babies Grow Up to Be Cowboys",
@@ -1907,7 +1974,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Country, #3String, #CBG",
         "id": 142,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776",
+        "tabSlug": "folsom-prison-blues"
     },
     {
         "title": "Wish I Was in Heaven Sitting Down",
@@ -1956,7 +2024,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Christmas, #Holiday, #3String, #CBG",
         "id": 137,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/joy-to-the-world-chords-277200"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-christmas/joy-to-the-world-chords-277200",
+        "tabSlug": "joy-to-the-world"
     },
     {
         "title": "Amazing Grace",
@@ -1966,7 +2035,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Gospel, #Traditional, #3String, #CBG",
         "id": 136,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298",
+        "tabSlug": "amazing-grace"
     },
     {
         "title": "Started Out with Nothin'",
@@ -2006,7 +2076,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Blues, #3String, #CBG",
         "id": 132,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/smokestack-lightning-chords-1053000"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/smokestack-lightning-chords-1053000",
+        "tabSlug": "smokestack-lightnin"
     },
     {
         "title": "Lost Highway",
@@ -2046,7 +2117,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Gospel, #Traditional, #3String, #CBG",
         "id": 128,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/what-a-friend-we-have-in-jesus-chords-1453638"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/what-a-friend-we-have-in-jesus-chords-1453638",
+        "tabSlug": "what-a-friend-we-have-in-jesus"
     },
     {
         "title": "Pipeline",
@@ -2056,7 +2128,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #SurfRock, #Rock, #3String, #CBG",
         "id": 127,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-chantays/pipeline-tabs-780647"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-chantays/pipeline-tabs-780647",
+        "tabSlug": "pipeline"
     },
     {
         "title": "Stray Cat Strut",
@@ -2066,7 +2139,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Rockabilly, #Rock, #3String, #CBG",
         "id": 126,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091",
+        "tabSlug": "stray-cat-strut"
     },
     {
         "title": "Hallelujah",
@@ -2076,7 +2150,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Folk, #3String, #CBG",
         "id": 125,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/leonard-cohen/hallelujah-chords-64977",
+        "tabSlug": "hallelujah"
     },
     {
         "title": "Take Me Home, Country Roads",
@@ -2086,7 +2161,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #Country, #Folk, #3String, #CBG",
         "id": 124,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-denver/take-me-home-country-roads-chords-57606",
+        "tabSlug": "take-me-home-country-roads"
     },
     {
         "title": "Amazing Grace",
@@ -2096,7 +2172,8 @@ window.CBG_SONGS = [
         "tags": "#SouthernFireGuitars, #Traditional, #Slide, #3String, #CBG",
         "id": 122,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-praise-songs/amazing-grace-chords-614298",
+        "tabSlug": "amazing-grace"
     },
     {
         "title": "Proud Mary",
@@ -2116,7 +2193,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Country, #3String, #CBG",
         "id": 120,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/i-walk-the-line-chords-278859"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/i-walk-the-line-chords-278859",
+        "tabSlug": "i-walk-the-line"
     },
     {
         "title": "Around and Around",
@@ -2166,7 +2244,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Country, #4String, #CBG",
         "id": 115,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042",
+        "tabSlug": "tennessee-whiskey"
     },
     {
         "title": "Dust My Broom",
@@ -2176,7 +2255,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #3String, #CBG",
         "id": 114,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/i-believe-ill-dust-my-broom-chords-3141479"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/i-believe-ill-dust-my-broom-chords-3141479",
+        "tabSlug": "dust-my-broom"
     },
     {
         "title": "Copperhead Road",
@@ -2186,7 +2266,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Country, #Rock, #3String, #CBG, #Beginner",
         "id": 113,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/steve-earle/copperhead-road-chords-1861944"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/steve-earle/copperhead-road-chords-1861944",
+        "tabSlug": "copperhead-road"
     },
     {
         "title": "Jesus Just Left Chicago",
@@ -2196,7 +2277,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #ClassicRock, #Rock, #3String, #CBG",
         "id": 112,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/jesus-just-left-chicago-chords-908273"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/jesus-just-left-chicago-chords-908273",
+        "tabSlug": "jesus-just-left-chicago"
     },
     {
         "title": "Baby What You Want Me to Do",
@@ -2216,7 +2298,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #3String, #CBG",
         "id": 110,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/hoochie-coochie-man-chords-1046479",
+        "tabSlug": "hoochie-coochie-man"
     },
     {
         "title": "Suzie Q",
@@ -2236,7 +2319,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #Slide, #3String, #CBG",
         "id": 108,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046",
+        "tabSlug": "shake-em-on-down"
     },
     {
         "title": "Honky Tonk Women",
@@ -2246,7 +2330,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #CBG",
         "id": 107,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390",
+        "tabSlug": "honky-tonk-women"
     },
     {
         "title": "You Gotta Move",
@@ -2256,7 +2341,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #CBG",
         "id": 106,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/mississippi-fred-mcdowell/you-gotta-move-tabs-754122"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/mississippi-fred-mcdowell/you-gotta-move-tabs-754122",
+        "tabSlug": "you-gotta-move"
     },
     {
         "title": "Last Two Dollars",
@@ -2275,7 +2361,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #SouthernRock, #Rock, #3String, #CBG",
         "id": 104,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108",
+        "tabSlug": "simple-man"
     },
     {
         "title": "Twice as Hard",
@@ -2305,7 +2392,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #SouthernRock, #Rock, #3String, #CBG, #Beginner",
         "id": 101,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582",
+        "tabSlug": "sweet-home-alabama"
     },
     {
         "title": "Poor Black Mattie",
@@ -2315,7 +2403,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #3String, #CBG, #Beginner",
         "id": 100,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/poor-black-mattie-tabs-1197493"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/poor-black-mattie-tabs-1197493",
+        "tabSlug": "poor-black-mattie"
     },
     {
         "title": "High Heel Sneakers",
@@ -2355,7 +2444,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #3String, #CBG",
         "id": 96,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/purple-haze-tabs-11715"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/purple-haze-tabs-11715",
+        "tabSlug": "purple-haze"
     },
     {
         "title": "Baby Please Don't Go",
@@ -2385,7 +2475,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #3String, #CBG",
         "id": 93,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232",
+        "tabSlug": "little-red-rooster"
     },
     {
         "title": "T.N.T.",
@@ -2404,7 +2495,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Blues, #Rock, #3String, #CBG, #Beginner",
         "id": 91,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000",
+        "tabSlug": "when-the-levee-breaks"
     },
     {
         "title": "Dimples",
@@ -2434,7 +2526,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Rock, #Pop, #3String, #CBG",
         "id": 88,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/prince/purple-rain-chords-413679"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/prince/purple-rain-chords-413679",
+        "tabSlug": "purple-rain"
     },
     {
         "title": "Bad Moon Rising",
@@ -2444,7 +2537,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #3String, #CBG",
         "id": 87,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/creedence-clearwater-revival/bad-moon-rising-chords-15892",
+        "tabSlug": "bad-moon-rising"
     },
     {
         "title": "Poor Boy",
@@ -2463,7 +2557,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #3String, #CBG",
         "id": 85,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/all-along-the-watchtower-chords-810679"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/all-along-the-watchtower-chords-810679",
+        "tabSlug": "all-along-the-watchtower"
     },
     {
         "title": "Smooth (Riff)",
@@ -2503,7 +2598,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #4String, #CBG",
         "id": 81,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/brown-sugar-chords-604358"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/brown-sugar-chords-604358",
+        "tabSlug": "brown-sugar"
     },
     {
         "title": "All Right Now",
@@ -2543,7 +2639,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #CBG",
         "id": 77,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/b-b-king/the-thrill-is-gone-chords-712526"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/b-b-king/the-thrill-is-gone-chords-712526",
+        "tabSlug": "the-thrill-is-gone"
     },
     {
         "title": "Sympathy for the Devil",
@@ -2563,7 +2660,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #3String, #CBG",
         "id": 75,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667",
+        "tabSlug": "hey-joe"
     },
     {
         "title": "Rollin' and Tumblin'",
@@ -2573,7 +2671,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Blues, #3String, #CBG",
         "id": 74,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942",
+        "tabSlug": "rollin-and-tumblin"
     },
     {
         "title": "Folsom Prison Blues",
@@ -2583,7 +2682,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Country, #CBG, #Beginner",
         "id": 73,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776",
+        "tabSlug": "folsom-prison-blues"
     },
     {
         "title": "You Shook Me All Night Long",
@@ -2593,7 +2693,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #ClassicRock, #Rock, #CBG",
         "id": 72,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/acdc/you-shook-me-all-night-long-chords-621851"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/acdc/you-shook-me-all-night-long-chords-621851",
+        "tabSlug": "you-shook-me-all-night-long"
     },
     {
         "title": "All Along the Watchtower",
@@ -2603,7 +2704,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 71,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/bob-dylan/all-along-the-watchtower-chords-152504"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/bob-dylan/all-along-the-watchtower-chords-152504",
+        "tabSlug": "all-along-the-watchtower"
     },
     {
         "title": "Paranoid",
@@ -2643,7 +2745,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 67,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/brown-sugar-chords-604358"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/brown-sugar-chords-604358",
+        "tabSlug": "brown-sugar"
     },
     {
         "title": "Three Little Birds",
@@ -2673,7 +2776,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG, #Beginner",
         "id": 64,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108",
+        "tabSlug": "simple-man"
     },
     {
         "title": "Wild Thing",
@@ -2693,7 +2797,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Country, #Rock, #3String, #CBG",
         "id": 62,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/steve-earle/copperhead-road-chords-1861944"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/steve-earle/copperhead-road-chords-1861944",
+        "tabSlug": "copperhead-road"
     },
     {
         "title": "Stray Cat Strut (Pt. 1)",
@@ -2703,7 +2808,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Rockabilly, #Rock, #3String, #CBG",
         "id": 61,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/stray-cats/stray-cat-strut-chords-84091",
+        "tabSlug": "stray-cat-strut"
     },
     {
         "title": "House of the Rising Sun",
@@ -2713,7 +2819,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG",
         "id": 60,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688",
+        "tabSlug": "house-of-the-rising-sun"
     },
     {
         "title": "Hells Bells",
@@ -2743,7 +2850,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 57,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/sharp-dressed-man-chords-1245754"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/sharp-dressed-man-chords-1245754",
+        "tabSlug": "sharp-dressed-man"
     },
     {
         "title": "One Bourbon, One Scotch, One Beer",
@@ -2763,7 +2871,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG",
         "id": 55,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582",
+        "tabSlug": "sweet-home-alabama"
     },
     {
         "title": "Folsom Prison Blues",
@@ -2773,7 +2882,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Country, #3String, #CBG, #Beginner",
         "id": 54,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/johnny-cash/folsom-prison-blues-chords-811776",
+        "tabSlug": "folsom-prison-blues"
     },
     {
         "title": "Radar Love",
@@ -2803,7 +2913,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG",
         "id": 51,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582",
+        "tabSlug": "sweet-home-alabama"
     },
     {
         "title": "Dust My Broom",
@@ -2813,7 +2924,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #Fretless, #3String, #CBG, #Beginner",
         "id": 50,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/elmore-james/dust-my-broom-chords-4942729"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/elmore-james/dust-my-broom-chords-4942729",
+        "tabSlug": "dust-my-broom"
     },
     {
         "title": "Can't You See",
@@ -2823,7 +2935,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG, #Beginner",
         "id": 49,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-marshall-tucker-band/cant-you-see-chords-144303"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-marshall-tucker-band/cant-you-see-chords-144303",
+        "tabSlug": "cant-you-see"
     },
     {
         "title": "Rollin' and Tumblin'",
@@ -2833,7 +2946,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #3String, #CBG, #Beginner",
         "id": 48,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/muddy-waters/rollin-and-tumblin-chords-4793942",
+        "tabSlug": "rollin-and-tumblin"
     },
     {
         "title": "When the Levee Breaks",
@@ -2843,7 +2957,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Blues, #Rock, #3String, #CBG",
         "id": 47,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/led-zeppelin/when-the-levee-breaks-chords-1066000",
+        "tabSlug": "when-the-levee-breaks"
     },
     {
         "title": "Smoke on the Water",
@@ -2853,7 +2968,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 46,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/deep-purple/smoke-on-the-water-chords-1088508"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/deep-purple/smoke-on-the-water-chords-1088508",
+        "tabSlug": "smoke-on-the-water"
     },
     {
         "title": "Shake 'Em on Down",
@@ -2863,7 +2979,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #Fretless, #3String, #CBG",
         "id": 44,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/r-l-burnside/shake-em-down-chords-4342046",
+        "tabSlug": "shake-em-on-down"
     },
     {
         "title": "Wish You Were Here",
@@ -2873,7 +2990,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 43,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/pink-floyd/wish-you-were-here-chords-44555"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/pink-floyd/wish-you-were-here-chords-44555",
+        "tabSlug": "wish-you-were-here"
     },
     {
         "title": "Free Bird (Pt. 1)",
@@ -2893,7 +3011,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG, #Beginner",
         "id": 41,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/call-me-the-breeze-chords-851290"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/call-me-the-breeze-chords-851290",
+        "tabSlug": "call-me-the-breeze"
     },
     {
         "title": "Sunshine of Your Love",
@@ -2903,7 +3022,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG",
         "id": 40,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-1053562"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-1053562",
+        "tabSlug": "sunshine-of-your-love"
     },
     {
         "title": "Who Do You Love",
@@ -2933,7 +3053,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #3String, #CBG",
         "id": 37,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-lee-hooker/boom-boom-chords-2172807"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-lee-hooker/boom-boom-chords-2172807",
+        "tabSlug": "boom-boom"
     },
     {
         "title": "Sweet Home Alabama (Pt. 1)",
@@ -2943,7 +3064,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG, #Beginner",
         "id": 36,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582",
+        "tabSlug": "sweet-home-alabama"
     },
     {
         "title": "Johnny B. Goode",
@@ -2963,7 +3085,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #3String, #CBG",
         "id": 33,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/howlin-wolf/little-red-rooster-tabs-1499232",
+        "tabSlug": "little-red-rooster"
     },
     {
         "title": "Honky Tonk Women",
@@ -2973,7 +3096,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Rock, #3String, #CBG, #Beginner",
         "id": 32,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390",
+        "tabSlug": "honky-tonk-women"
     },
     {
         "title": "Locomotive Breath",
@@ -3013,7 +3137,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Blues, #Rock, #3String, #CBG, #Beginner",
         "id": 28,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/george-thorogood-the-destroyers/bad-to-the-bone-chords-3856613"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/george-thorogood-the-destroyers/bad-to-the-bone-chords-3856613",
+        "tabSlug": "bad-to-the-bone"
     },
     {
         "title": "Crossroads Blues",
@@ -3023,7 +3148,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #Blues, #3String, #CBG, #Beginner",
         "id": 27,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/crossroad-blues-chords-2959199"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/robert-johnson/crossroad-blues-chords-2959199",
+        "tabSlug": "cross-road-blues"
     },
     {
         "title": "Preacher Blues",
@@ -3053,7 +3179,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #SouthernRock, #Rock, #3String, #CBG",
         "id": 24,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/simple-man-chords-1171108",
+        "tabSlug": "simple-man"
     },
     {
         "title": "Money for Nothing",
@@ -3073,7 +3200,8 @@ window.CBG_SONGS = [
         "tags": "#UncleMark, #ClassicRock, #Blues, #Rock, #3String, #CBG",
         "id": 22,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/la-grange-chords-2307723"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/zz-top/la-grange-chords-2307723",
+        "tabSlug": "la-grange"
     },
     {
         "title": "Happy Birthday",
@@ -3083,7 +3211,8 @@ window.CBG_SONGS = [
         "tags": "#SouthernFireGuitars, #3String, #GDG",
         "id": 21,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/happy-birthday-chords-1084205"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/misc-traditional/happy-birthday-chords-1084205",
+        "tabSlug": "happy-birthday"
     },
     {
         "title": "Hey Joe",
@@ -3093,7 +3222,8 @@ window.CBG_SONGS = [
         "tags": "#DelPuckett, #ClassicRock, #3String, #Rock, #CBG, #EBE",
         "id": 20,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667",
+        "tabSlug": "hey-joe"
     },
     {
         "title": "Shine",
@@ -3143,7 +3273,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #3String, #CigarBoxGuitar, #Blues, #Beginner",
         "id": 15,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-lee-hooker/boom-boom-chords-2172807"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/john-lee-hooker/boom-boom-chords-2172807",
+        "tabSlug": "boom-boom"
     },
     {
         "title": "Still Haven't Found What I'm Looking For",
@@ -3163,7 +3294,8 @@ window.CBG_SONGS = [
         "tags": "#BluesboyJag, #Country, #3String",
         "id": 6,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/chris-stapleton/tennessee-whiskey-chords-1741042",
+        "tabSlug": "tennessee-whiskey"
     },
     {
         "title": "Fast Car",
@@ -3193,7 +3325,8 @@ window.CBG_SONGS = [
         "tags": "#unclemark, #rock, #cbg, #3String",
         "id": 3,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/hey-joe-chords-667667",
+        "tabSlug": "hey-joe"
     },
     {
         "title": "Honky Tonk Women",
@@ -3203,7 +3336,8 @@ window.CBG_SONGS = [
         "tags": "#MikeSnowden, #Rock, #3String, #3StringThursday, #CBG",
         "id": 2,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/honky-tonk-women-chords-606390",
+        "tabSlug": "honky-tonk-women"
     },
     {
         "title": "Can't You See",
@@ -3213,6 +3347,7 @@ window.CBG_SONGS = [
         "tags": "#southernfireguitars, #Rock, #SouthernRock, #3String",
         "id": 1,
         "favorite": false,
-        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-marshall-tucker-band/cant-you-see-chords-144303"
+        "tabLink": "https://tabs.ultimate-guitar.com/tab/the-marshall-tucker-band/cant-you-see-chords-144303",
+        "tabSlug": "cant-you-see"
     }
 ];

@@ -31,13 +31,13 @@
 <body>
 
     <!-- Hello Bar -->
-    <div class="alert alert-primary text-center mb-0" id="helloBar">
+    <div class="alert alert-primary text-center mb-0 no-print" id="helloBar">
         <button type="button" class="btn-close" onclick="hideHelloBar();"></button>
         <p>Welcome to CBGLessons.com! Explore 320+ cigar box guitar tutorials, interactive chords, scales, and a built-in tuner.</p>
     </div>
 
     <!-- Navbar -->
-    <nav class="navbar site-navbar navbar-expand-lg">
+    <nav class="navbar site-navbar navbar-expand-lg no-print">
         <div class="container-fluid">
             <a class="navbar-brand" href="index.html">CBG<span>LESSONS</span></a>
             <div class="nav-buttons d-flex align-items-center flex-wrap gap-1">
@@ -56,17 +56,22 @@
     <div class="container my-4">
         <div class="songs-layout">
             <div class="video-column">
-                <!-- Video Player -->
-                <div class="embed-responsive embed-responsive-16by9 mb-3 d-flex align-items-center justify-content-center" id="videoContainer">
-                    <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="CBG Lessons Video Player">
-                    <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="CBG Lessons Video Player">
+                <!-- Video Player (sticky with opaque top mask) -->
+                <div class="video-sticky-shell no-print">
+                    <div class="embed-responsive embed-responsive-16by9 d-flex align-items-center justify-content-center" id="videoContainer">
+                        <img src="img/play-mobile.png" class="ad-mobile align-middle d-block d-md-none mx-auto" alt="CBG Lessons Video Player">
+                        <img src="img/play.png" class="d-none d-md-block ad align-middle" alt="CBG Lessons Video Player">
+                    </div>
                 </div>
 
                 <!-- Song Info Card -->
-                <div id="songInfo" class="song-info-card"></div>
+                <div id="songInfo" class="song-info-card no-print"></div>
+
+                <!-- Interactive CBG Tab & Chord Sheet (dynamically loaded when available) -->
+                <div id="cbgTabContainer" class="d-none"></div>
             </div>
 
-            <div class="list-column">
+            <div class="list-column no-print">
                 <!-- Search + Shuffle Row -->
                 <div class="input-group mb-2">
                     <span class="input-group-text search-icon-addon"><i class="bi bi-search"></i></span>
@@ -86,6 +91,7 @@
 
                 <!-- Filter Pills -->
                 <div class="mb-3 d-flex flex-wrap gap-1" id="filterBar">
+                    <button class="btn btn-sm filter-btn" data-tag="hasTab"><i class="bi bi-file-earmark-music me-1" style="color: var(--cbg-accent);"></i>Has Tab</button>
                     <button class="btn btn-sm filter-btn" data-tag="favorited"><i class="bi bi-star-fill text-warning me-1"></i>Favorited</button>
                     <button class="btn btn-sm filter-btn" data-tag="learned"><i class="bi bi-check-circle-fill text-success me-1"></i>Learned</button>
                     <button class="btn btn-sm filter-btn" data-tag="#rock">#Rock</button>
@@ -103,7 +109,7 @@
         </div>
     </div>
 
-    <div class="container my-5">
+    <div class="container my-5 no-print">
         <div class="row text-center">
             <div class="col-lg-8 offset-lg-2">
                 <p>
@@ -143,6 +149,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Song Data & Scripts -->
     <script src="songsData.js"></script>
+    <script src="cbgTabViewer.js"></script>
     <script src="scripts.js"></script>
     <script src="tuner.js"></script>
     <script src="metronome.js"></script>
